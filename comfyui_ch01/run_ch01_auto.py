@@ -20,6 +20,7 @@ import copy
 import json
 import math
 import mimetypes
+import os
 import shutil
 import subprocess
 import sys
@@ -37,11 +38,30 @@ API_DIR = BASE_DIR / "workflows_api"
 
 
 # ---------------------------------------------------------------------------
-# HTTP / Multipart helpers (pure stdlib)
+# HTTP / Multipart helpers (pure stdlib; supports Local ComfyUI & Comfy Cloud)
 # ---------------------------------------------------------------------------
-def http_json(url: str, payload: dict | None = None, timeout: int = 60) -> dict:
+def is_cloud_server(server: str) -> bool:
+    return "cloud.comfy.org" in server.lower()
+
+
+def _auth_headers(server: str) -> dict[str, str]:
+    headers: dict[str, str] = {"Accept": "application/json"}
+    if is_cloud_server(server):
+        api_key = os.environ.get("COMFY_CLOUD_API_KEY", "").strip()
+        if not api_key:
+            raise RuntimeError("使用 Comfy Cloud 时未检测到环境变量 COMFY_CLOUD_API_KEY")
+        headers["Authorization"] = f"Bearer {api_key}"
+    return headers
+
+
+class _NoRedirect(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        return None
+
+
+def http_json(url: str, payload: dict | None = None, timeout: int = 60, server: str = "") -> dict:
     data = None
-    headers = {}
+    headers = _auth_headers(server or url)
     if payload is not None:
         data = json.dumps(payload).encode("utf-8")
         headers["Content-Type"] = "application/json"
@@ -70,10 +90,12 @@ def upload_file_to_comfy(server: str, file_path: Path, remote_name: str | None =
     body.extend(file_bytes)
     body.extend(f"\r\n--{boundary}--\r\n".encode())
 
+    headers = _auth_headers(server)
+    headers["Content-Type"] = f"multipart/form-data; boundary={boundary}"
     req = urllib.request.Request(
         f"{server}/upload/image",
         data=bytes(body),
-        headers={"Content-Type": f"multipart/form-data; boundary={boundary}"},
+        headers=headers,
         method="POST",
     )
     with urllib.request.urlopen(req, timeout=120) as resp:
@@ -89,34 +111,84 @@ def download_comfy_output(server: str, file_info: dict, dest_path: Path) -> Path
     })
     url = f"{server}/view?{params}"
     dest_path.parent.mkdir(parents=True, exist_ok=True)
+
+    if is_cloud_server(server):
+        opener = urllib.request.build_opener(_NoRedirect)
+        req = urllib.request.Request(url, headers=_auth_headers(server))
+        try:
+            with opener.open(req, timeout=120) as resp:
+                dest_path.write_bytes(resp.read())
+                return dest_path
+        except urllib.error.HTTPError as e:
+            if e.code in (301, 302, 303, 307, 308):
+                signed_url = e.headers.get("Location")
+                if not signed_url:
+                    raise RuntimeError(f"Comfy Cloud /view 返回 {e.code} 但缺少 Location 跳转地址") from e
+                # Fetch signed storage URL WITHOUT Authorization header
+                with urllib.request.urlopen(signed_url, timeout=300) as sresp:
+                    dest_path.write_bytes(sresp.read())
+                return dest_path
+            raise
+
     with urllib.request.urlopen(url, timeout=300) as resp:
         dest_path.write_bytes(resp.read())
     return dest_path
 
 
 def queue_and_wait(server: str, prompt: dict, client_id: str, label: str, poll_sec: float = 3.0) -> dict:
-    """Queues a prompt via /prompt and polls /history/{prompt_id} until completion."""
+    """Queues a prompt via /prompt and polls until completion (Local or Comfy Cloud)."""
     try:
-        res = http_json(f"{server}/prompt", {"prompt": prompt, "client_id": client_id})
+        res = http_json(f"{server}/prompt", {"prompt": prompt, "client_id": client_id}, server=server)
     except urllib.error.HTTPError as exc:
         err_body = exc.read().decode("utf-8", errors="replace")
         raise RuntimeError(f"[{label}] ComfyUI 拒绝提交 (HTTP {exc.code}): {err_body}") from exc
 
     prompt_id = res["prompt_id"]
-    print(f"  -> 已提交队列 [{label}] prompt_id={prompt_id}")
+    print(f"  -> 已提交队列 [{label}] prompt_id={prompt_id}", flush=True)
     start = time.time()
-    while True:
-        time.sleep(poll_sec)
-        hist = http_json(f"{server}/history/{prompt_id}", timeout=30)
-        if prompt_id in hist:
-            entry = hist[prompt_id]
-            status = entry.get("status", {})
-            if status.get("status_str") == "error":
-                msgs = status.get("messages", [])
-                raise RuntimeError(f"[{label}] 执行失败: {json.dumps(msgs, ensure_ascii=False)}")
-            elapsed = time.time() - start
-            print(f"  <- 完成 [{label}] 耗时 {elapsed:.1f}s")
-            return entry
+
+    if is_cloud_server(server):
+        last_status = ""
+        while True:
+            time.sleep(poll_sec)
+            try:
+                st = http_json(f"{server}/job/{prompt_id}/status", timeout=30, server=server)
+            except urllib.error.HTTPError as exc:
+                if exc.code in (429, 502, 503, 504):
+                    time.sleep(poll_sec)
+                    continue
+                raise
+            cur = str(st.get("status", "")).lower()
+            if cur != last_status:
+                print(f"     [{label}] 云端状态: {cur} ({time.time() - start:.0f}s)", flush=True)
+                last_status = cur
+            if cur in ("success", "completed"):
+                hist = http_json(f"{server}/history_v2/{prompt_id}", timeout=60, server=server)
+                entry = hist.get(prompt_id, hist) if isinstance(hist, dict) else {}
+                elapsed = time.time() - start
+                print(f"  <- 完成 [{label}] 耗时 {elapsed:.1f}s", flush=True)
+                return entry
+            if cur in ("error", "failed", "non_retryable_error", "lost", "cancelled"):
+                detail = st
+                try:
+                    hist = http_json(f"{server}/history_v2/{prompt_id}", timeout=30, server=server)
+                    detail = {"status": st, "history": hist}
+                except Exception:
+                    pass
+                raise RuntimeError(f"[{label}] Comfy Cloud 执行失败 ({cur}): {json.dumps(detail, ensure_ascii=False)[:1000]}")
+    else:
+        while True:
+            time.sleep(poll_sec)
+            hist = http_json(f"{server}/history/{prompt_id}", timeout=30, server=server)
+            if prompt_id in hist:
+                entry = hist[prompt_id]
+                status = entry.get("status", {})
+                if status.get("status_str") == "error":
+                    msgs = status.get("messages", [])
+                    raise RuntimeError(f"[{label}] 执行失败: {json.dumps(msgs, ensure_ascii=False)}")
+                elapsed = time.time() - start
+                print(f"  <- 完成 [{label}] 耗时 {elapsed:.1f}s", flush=True)
+                return entry
 
 
 def extract_first_file(history_entry: dict, prefer_ext: tuple[str, ...]) -> dict:
@@ -166,11 +238,15 @@ def inspect_comfy_server(server: str) -> dict:
         "LoadAudio",
         "RIFE VFI",
     ]
+    if is_cloud_server(server):
+        all_info = http_json(f"{server}/object_info", timeout=60, server=server)
+        return {n: all_info[n] for n in nodes_to_check if n in all_info}
+
     info = {}
     for node_name in nodes_to_check:
         try:
             encoded = urllib.parse.quote(node_name)
-            res = http_json(f"{server}/object_info/{encoded}", timeout=15)
+            res = http_json(f"{server}/object_info/{encoded}", timeout=15, server=server)
             if node_name in res:
                 info[node_name] = res[node_name]
         except Exception:
@@ -183,8 +259,13 @@ def get_combo_choices(node_info: dict, input_name: str) -> list[str]:
         return []
     for section in ("required", "optional"):
         spec = node_info.get("input", {}).get(section, {}).get(input_name)
-        if isinstance(spec, list) and spec and isinstance(spec[0], list):
-            return [str(x) for x in spec[0]]
+        if isinstance(spec, list) and spec:
+            if isinstance(spec[0], list):
+                return [str(x) for x in spec[0]]
+            if spec[0] == "COMBO" and len(spec) > 1 and isinstance(spec[1], dict):
+                opts = spec[1].get("options", [])
+                if isinstance(opts, list):
+                    return [str(x) for x in opts]
     return []
 
 
@@ -203,6 +284,9 @@ def adapt_model_overrides(prompt: dict, args: argparse.Namespace, stage: str) ->
         p["14"]["inputs"]["model_name"] = args.upscaler
         if "20" in p and p["20"]["class_type"] == "RIFE VFI":
             p["20"]["inputs"]["ckpt_name"] = args.rife_ckpt
+            p["20"]["inputs"].setdefault("dtype", "float32")
+            p["20"]["inputs"].setdefault("torch_compile", False)
+            p["20"]["inputs"].setdefault("batch_size", 1)
     elif stage == "videos_s2v":
         p["1"]["inputs"]["unet_name"] = args.wan_s2v
         p["3"]["inputs"]["clip_name"] = args.wan_clip
@@ -211,6 +295,9 @@ def adapt_model_overrides(prompt: dict, args: argparse.Namespace, stage: str) ->
         p["14"]["inputs"]["model_name"] = args.upscaler
         if "20" in p and p["20"]["class_type"] == "RIFE VFI":
             p["20"]["inputs"]["ckpt_name"] = args.rife_ckpt
+            p["20"]["inputs"].setdefault("dtype", "float32")
+            p["20"]["inputs"].setdefault("torch_compile", False)
+            p["20"]["inputs"].setdefault("batch_size", 1)
     return p
 
 
@@ -827,7 +914,7 @@ def normalize_clip_2k_60fps_with_audio(
         extra_hold = 0.0
 
     if fps < 55.0:
-        vf_parts.append("minterpolate=fps=60:mi_mode=mci:mc_mode=aobmc:me_mode=bidir:vsbmc=1")
+        vf_parts.append("minterpolate=fps=60:mi_mode=blend")
     else:
         vf_parts.append("fps=60")
 
@@ -855,7 +942,7 @@ def normalize_clip_2k_60fps_with_audio(
             "-t", f"{target_dur:.3f}",
             "-r", "60",
             "-c:v", "libx264", "-profile:v", "high", "-level:v", "5.2",
-            "-crf", "16", "-preset", "slow",
+            "-crf", "18", "-preset", "veryfast",
             "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-ac", "2",
             str(dst_mp4),
         ]
@@ -869,7 +956,7 @@ def normalize_clip_2k_60fps_with_audio(
             "-t", f"{target_dur:.3f}",
             "-r", "60",
             "-c:v", "libx264", "-profile:v", "high", "-level:v", "5.2",
-            "-crf", "16", "-preset", "slow",
+            "-crf", "18", "-preset", "veryfast",
             "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-ac", "2",
             str(dst_mp4),
         ]
@@ -1006,7 +1093,7 @@ def assemble_chapter(shots: list[dict], clips_dir: Path, audio_dir: Path, out_di
             "-map", "[vout]", "-map", "[aout]",
             "-r", "60",
             "-c:v", "libx264", "-profile:v", "high", "-level:v", "5.2",
-            "-crf", "16", "-preset", "slow", "-pix_fmt", "yuv420p",
+            "-crf", "18", "-preset", "veryfast", "-pix_fmt", "yuv420p",
             "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-ac", "2",
             "-movflags", "+faststart",
             str(stitched_raw),
@@ -1026,7 +1113,7 @@ def assemble_chapter(shots: list[dict], clips_dir: Path, audio_dir: Path, out_di
             "ffmpeg", "-y", "-i", str(final_voiced),
             "-vf", f"ass='{ass_escaped}'",
             "-c:v", "libx264", "-profile:v", "high", "-level:v", "5.2",
-            "-crf", "16", "-preset", "slow", "-pix_fmt", "yuv420p",
+            "-crf", "18", "-preset", "veryfast", "-pix_fmt", "yuv420p",
             "-c:a", "copy",
             "-movflags", "+faststart",
             str(final_sub),
