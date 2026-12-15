@@ -1,0 +1,247 @@
+{
+  "1": {
+    "class_type": "UNETLoader",
+    "inputs": {
+      "unet_name": "flux1-dev-kontext_fp8_scaled.safetensors",
+      "weight_dtype": "default"
+    },
+    "_meta": {
+      "title": "Load FLUX Kontext UNET"
+    }
+  },
+  "2": {
+    "class_type": "DualCLIPLoader",
+    "inputs": {
+      "clip_name1": "clip_l.safetensors",
+      "clip_name2": "t5xxl_fp8_e4m3fn_scaled.safetensors",
+      "type": "flux",
+      "device": "default"
+    },
+    "_meta": {
+      "title": "Load Dual CLIP"
+    }
+  },
+  "3": {
+    "class_type": "VAELoader",
+    "inputs": {
+      "vae_name": "ae.safetensors"
+    },
+    "_meta": {
+      "title": "Load FLUX VAE"
+    }
+  },
+  "4": {
+    "class_type": "LoadImage",
+    "inputs": {
+      "image": "char_shenyan.png"
+    },
+    "_meta": {
+      "title": "Ref Face"
+    }
+  },
+  "5": {
+    "class_type": "FluxKontextImageScale",
+    "inputs": {
+      "image": [
+        "4",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "Scale Face"
+    }
+  },
+  "6": {
+    "class_type": "VAEEncode",
+    "inputs": {
+      "pixels": [
+        "5",
+        0
+      ],
+      "vae": [
+        "3",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "Encode Face"
+    }
+  },
+  "7": {
+    "class_type": "LoadImage",
+    "inputs": {
+      "image": "turnaround_shenyan.png"
+    },
+    "_meta": {
+      "title": "Ref Base Turnaround"
+    }
+  },
+  "8": {
+    "class_type": "FluxKontextImageScale",
+    "inputs": {
+      "image": [
+        "7",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "Scale Base Turnaround"
+    }
+  },
+  "9": {
+    "class_type": "VAEEncode",
+    "inputs": {
+      "pixels": [
+        "8",
+        0
+      ],
+      "vae": [
+        "3",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "Encode Base Turnaround"
+    }
+  },
+  "10": {
+    "class_type": "CLIPTextEncode",
+    "inputs": {
+      "text": "Professional character costume-variant turnaround sheet showing the EXACT SAME 18-year-old East Asian young man (Shen Yan) from the reference images in THREE full-body standing views side-by-side from head to toe on a clean uniform neutral light gray studio background: LEFT FRONT view, CENTER SIDE PROFILE view, RIGHT BACK view. He has removed his outer crow-blue robe for descending into a deep underground well. Preserve his exact lean narrow oval face, sharp clean jawline, narrow cool dark phoenix eyes, ebony wooden hairpin with damp stray strands, pale cool skin, and faint gray scar on right thumb webbing. Costume across all three views: wearing ONLY his fitted dark slate-gray coarse cotton short work tunic (duanda) with sleeves tightly rolled and bound up to mid-forearms revealing damp pale wrists, dark brown waist belt carrying a palm-sized antique brass gas-test lamp, a 1-foot dark iron pry bar tucked into the sash, a small cloth pouch of silver testing needles, and a coil of wet hemp rope; dark gray cloth trousers bound snugly with leg wraps (puttees) and dark flat-soled cloth mountain shoes; the varnished aged green-bamboo surveyor box still strapped securely across his back with brown braided shoulder straps (clearly visible in side and back views). Identical height and proportions across all three views, dark Chinese xianxia realistic film aesthetic, soft even studio lighting, no text, no watermark.",
+      "clip": [
+        "2",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "Wardrobe Prompt"
+    }
+  },
+  "11": {
+    "class_type": "ReferenceLatent",
+    "inputs": {
+      "conditioning": [
+        "10",
+        0
+      ],
+      "latent": [
+        "6",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "RefLatent Face"
+    }
+  },
+  "12": {
+    "class_type": "ReferenceLatent",
+    "inputs": {
+      "conditioning": [
+        "11",
+        0
+      ],
+      "latent": [
+        "9",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "RefLatent Base Turnaround"
+    }
+  },
+  "13": {
+    "class_type": "FluxGuidance",
+    "inputs": {
+      "conditioning": [
+        "12",
+        0
+      ],
+      "guidance": 2.5
+    },
+    "_meta": {
+      "title": "FluxGuidance"
+    }
+  },
+  "14": {
+    "class_type": "ConditioningZeroOut",
+    "inputs": {
+      "conditioning": [
+        "10",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "Negative ZeroOut"
+    }
+  },
+  "15": {
+    "class_type": "EmptySD3LatentImage",
+    "inputs": {
+      "width": 1392,
+      "height": 752,
+      "batch_size": 1
+    },
+    "_meta": {
+      "title": "16:9 Turnaround Latent"
+    }
+  },
+  "16": {
+    "class_type": "KSampler",
+    "inputs": {
+      "model": [
+        "1",
+        0
+      ],
+      "positive": [
+        "13",
+        0
+      ],
+      "negative": [
+        "14",
+        0
+      ],
+      "latent_image": [
+        "15",
+        0
+      ],
+      "seed": 100201,
+      "steps": 25,
+      "cfg": 1.0,
+      "sampler_name": "euler",
+      "scheduler": "simple",
+      "denoise": 1.0
+    },
+    "_meta": {
+      "title": "KSampler"
+    }
+  },
+  "17": {
+    "class_type": "VAEDecode",
+    "inputs": {
+      "samples": [
+        "16",
+        0
+      ],
+      "vae": [
+        "3",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "VAEDecode"
+    }
+  },
+  "18": {
+    "class_type": "SaveImage",
+    "inputs": {
+      "images": [
+        "17",
+        0
+      ],
+      "filename_prefix": "kanshanji_ch01/chars/turnaround_shenyan_well"
+    },
+    "_meta": {
+      "title": "Save Wardrobe Turnaround"
+    }
+  }
+}

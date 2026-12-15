@@ -1,0 +1,265 @@
+{
+  "1": {
+    "class_type": "UNETLoader",
+    "inputs": {
+      "unet_name": "wan2.2_s2v_14B_fp8_scaled.safetensors",
+      "weight_dtype": "default"
+    },
+    "_meta": {
+      "title": "Wan2.2 S2V 14B FP8"
+    }
+  },
+  "2": {
+    "class_type": "ModelSamplingSD3",
+    "inputs": {
+      "model": [
+        "1",
+        0
+      ],
+      "shift": 5.0
+    },
+    "_meta": {
+      "title": "S2V Shift 5.0"
+    }
+  },
+  "3": {
+    "class_type": "CLIPLoader",
+    "inputs": {
+      "clip_name": "umt5_xxl_fp8_e4m3fn_scaled.safetensors",
+      "type": "wan",
+      "device": "default"
+    },
+    "_meta": {
+      "title": "UMT5-XXL Wan CLIP"
+    }
+  },
+  "4": {
+    "class_type": "VAELoader",
+    "inputs": {
+      "vae_name": "wan_2.1_vae.safetensors"
+    },
+    "_meta": {
+      "title": "Wan 2.1 VAE"
+    }
+  },
+  "5": {
+    "class_type": "AudioEncoderLoader",
+    "inputs": {
+      "audio_encoder_name": "wav2vec2_large_english_fp16.safetensors"
+    },
+    "_meta": {
+      "title": "Wav2Vec2 Audio Encoder"
+    }
+  },
+  "6": {
+    "class_type": "LoadAudio",
+    "inputs": {
+      "audio": "S04.mp3"
+    },
+    "_meta": {
+      "title": "Load Speech Audio"
+    }
+  },
+  "7": {
+    "class_type": "AudioEncoderEncode",
+    "inputs": {
+      "audio_encoder": [
+        "5",
+        0
+      ],
+      "audio": [
+        "6",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "Encode Speech Features"
+    }
+  },
+  "8": {
+    "class_type": "LoadImage",
+    "inputs": {
+      "image": "S04.png"
+    },
+    "_meta": {
+      "title": "Load Locked Keyframe"
+    }
+  },
+  "9": {
+    "class_type": "CLIPTextEncode",
+    "inputs": {
+      "text": "Gu Xiaozhou speaks urgently directly in frame with natural Mandarin lip-sync tightly matched to his breathless anxious voice, mouth opening expressively on every urgent syllable while exhaling cold white breath mist, thick brows knitted in panic, wide frightened eyes, wiping rain off face; Shen Yan listens silently with lips closed and calm composed gaze. Gu Xiaozhou pants heavily exhaling white mist into the cold rain, hastily wipes rain streaks off his small round face with a muddy sleeve as he speaks urgently with wide frightened eyes, rain pours in thin streams off his bamboo hat brim, Shen Yan holds the umbrella completely steady listening with calm stillness, Cinematic dark Chinese xianxia donghua 2.5D semi-realistic film aesthetic, subtle traditional ink-wash atmospheric depth blended with tactile photorealistic lighting, moody cold slate-blue and damp charcoal color palette, muted desaturated tones, fine rain mist, volumetric cinematic lighting, ultra-detailed skin texture and wet fabric folds, shallow depth of field, 35mm anamorphic lens feel, vertical 9:16 composition, no text, no watermark, no modern elements",
+      "clip": [
+        "3",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "Positive Expression & Lip-Sync Prompt"
+    }
+  },
+  "10": {
+    "class_type": "CLIPTextEncode",
+    "inputs": {
+      "text": "色调艳丽，过曝，静态，细节模糊不清，字幕，风格，作品，画作，画面，静止，整体发灰，最差质量，低质量，JPEG压缩残留，口型错乱，嘴部畸形，多余的手指，画得不好的脸部，畸形的，毁容的，僵硬死板，静止不动的嘴唇, modern clothes, bright neon colors, plastic doll skin, over-saturated, chibi, cartoonish, flat anime cel shading, blurry face, deformed hands, extra fingers, distorted eyes, inconsistent clothing, text, watermark, subtitle, logo, jitter, flicker, morphing face, lowres, jpeg artifacts",
+      "clip": [
+        "3",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "Negative Prompt"
+    }
+  },
+  "11": {
+    "class_type": "WanSoundImageToVideo",
+    "inputs": {
+      "positive": [
+        "9",
+        0
+      ],
+      "negative": [
+        "10",
+        0
+      ],
+      "vae": [
+        "4",
+        0
+      ],
+      "width": 720,
+      "height": 1280,
+      "length": 77,
+      "batch_size": 1,
+      "audio_encoder_output": [
+        "7",
+        0
+      ],
+      "ref_image": [
+        "8",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "WanSoundImageToVideo"
+    }
+  },
+  "12": {
+    "class_type": "KSampler",
+    "inputs": {
+      "model": [
+        "2",
+        0
+      ],
+      "positive": [
+        "11",
+        0
+      ],
+      "negative": [
+        "11",
+        1
+      ],
+      "latent_image": [
+        "11",
+        2
+      ],
+      "seed": 202604,
+      "steps": 20,
+      "cfg": 6.0,
+      "sampler_name": "euler",
+      "scheduler": "simple",
+      "denoise": 1.0
+    },
+    "_meta": {
+      "title": "S2V KSampler"
+    }
+  },
+  "13": {
+    "class_type": "VAEDecode",
+    "inputs": {
+      "samples": [
+        "12",
+        0
+      ],
+      "vae": [
+        "4",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "VAEDecode"
+    }
+  },
+  "14": {
+    "class_type": "UpscaleModelLoader",
+    "inputs": {
+      "model_name": "RealESRGAN_x2plus.pth"
+    },
+    "_meta": {
+      "title": "Load 2x Upscaler"
+    }
+  },
+  "15": {
+    "class_type": "ImageUpscaleWithModel",
+    "inputs": {
+      "upscale_model": [
+        "14",
+        0
+      ],
+      "image": [
+        "13",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "AI 2x Upscale"
+    }
+  },
+  "16": {
+    "class_type": "ImageScale",
+    "inputs": {
+      "image": [
+        "15",
+        0
+      ],
+      "upscale_method": "lanczos",
+      "width": 1440,
+      "height": 2560,
+      "crop": "disabled"
+    },
+    "_meta": {
+      "title": "Lock 2K 1440x2560"
+    }
+  },
+  "17": {
+    "class_type": "CreateVideo",
+    "inputs": {
+      "images": [
+        "16",
+        0
+      ],
+      "audio": [
+        "6",
+        0
+      ],
+      "fps": 16.0
+    },
+    "_meta": {
+      "title": "CreateVideo With Audio"
+    }
+  },
+  "18": {
+    "class_type": "SaveVideo",
+    "inputs": {
+      "video": [
+        "17",
+        0
+      ],
+      "filename_prefix": "kanshanji_ch01/clips_s2v_2k_16fps/S04",
+      "format": "auto",
+      "codec": "auto"
+    },
+    "_meta": {
+      "title": "SaveVideo"
+    }
+  }
+}

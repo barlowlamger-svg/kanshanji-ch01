@@ -1,0 +1,1036 @@
+{
+  "last_node_id": 19,
+  "last_link_id": 22,
+  "nodes": [
+    {
+      "id": 1,
+      "type": "UNETLoader",
+      "pos": [
+        60,
+        100
+      ],
+      "size": [
+        360,
+        85
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "MODEL",
+          "type": "MODEL",
+          "links": [
+            1
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "UNETLoader"
+      },
+      "widgets_values": [
+        "wan2.2_s2v_14B_fp8_scaled.safetensors",
+        "default"
+      ],
+      "title": "加载 Wan 2.2 S2V 14B (FP8)"
+    },
+    {
+      "id": 2,
+      "type": "ModelSamplingSD3",
+      "pos": [
+        450,
+        100
+      ],
+      "size": [
+        230,
+        65
+      ],
+      "flags": {},
+      "order": 1,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 1
+        }
+      ],
+      "outputs": [
+        {
+          "name": "MODEL",
+          "type": "MODEL",
+          "links": [
+            11
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "ModelSamplingSD3"
+      },
+      "widgets_values": [
+        5.0
+      ],
+      "title": "S2V 采样偏移 (shift=5.0)"
+    },
+    {
+      "id": 3,
+      "type": "CLIPLoader",
+      "pos": [
+        60,
+        220
+      ],
+      "size": [
+        360,
+        105
+      ],
+      "flags": {},
+      "order": 2,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "CLIP",
+          "type": "CLIP",
+          "links": [
+            4,
+            5
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "CLIPLoader"
+      },
+      "widgets_values": [
+        "umt5_xxl_fp8_e4m3fn_scaled.safetensors",
+        "wan",
+        "default"
+      ],
+      "title": "加载 Wan 文本编码器 (UMT5-XXL)"
+    },
+    {
+      "id": 4,
+      "type": "VAELoader",
+      "pos": [
+        60,
+        355
+      ],
+      "size": [
+        360,
+        70
+      ],
+      "flags": {},
+      "order": 3,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "VAE",
+          "type": "VAE",
+          "links": [
+            8,
+            16
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "VAELoader"
+      },
+      "widgets_values": [
+        "wan_2.1_vae.safetensors"
+      ],
+      "title": "加载 Wan 2.1 VAE"
+    },
+    {
+      "id": 5,
+      "type": "AudioEncoderLoader",
+      "pos": [
+        60,
+        460
+      ],
+      "size": [
+        360,
+        75
+      ],
+      "flags": {},
+      "order": 4,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "audio_encoder",
+          "type": "AUDIO_ENCODER",
+          "links": [
+            2
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "AudioEncoderLoader"
+      },
+      "widgets_values": [
+        "wav2vec2_large_english_fp16.safetensors"
+      ],
+      "title": "加载 Wav2Vec2 语音特征编码器"
+    },
+    {
+      "id": 6,
+      "type": "LoadAudio",
+      "pos": [
+        760,
+        100
+      ],
+      "size": [
+        310,
+        145
+      ],
+      "flags": {},
+      "order": 5,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "AUDIO",
+          "type": "AUDIO",
+          "links": [
+            3,
+            21
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "LoadAudio"
+      },
+      "widgets_values": [
+        "S04.mp3",
+        "audio"
+      ],
+      "title": "载入本镜中文配音 (驱动唇语: S04.mp3)"
+    },
+    {
+      "id": 7,
+      "type": "AudioEncoderEncode",
+      "pos": [
+        1100,
+        110
+      ],
+      "size": [
+        240,
+        85
+      ],
+      "flags": {},
+      "order": 6,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "audio_encoder",
+          "type": "AUDIO_ENCODER",
+          "link": 2
+        },
+        {
+          "name": "audio",
+          "type": "AUDIO",
+          "link": 3
+        }
+      ],
+      "outputs": [
+        {
+          "name": "output",
+          "type": "AUDIO_ENCODER_OUTPUT",
+          "links": [
+            9
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "AudioEncoderEncode"
+      },
+      "widgets_values": [],
+      "title": "语音波形 → 逐帧唇语嵌入"
+    },
+    {
+      "id": 8,
+      "type": "LoadImage",
+      "pos": [
+        760,
+        280
+      ],
+      "size": [
+        290,
+        220
+      ],
+      "flags": {},
+      "order": 7,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            10
+          ],
+          "slot_index": 0
+        },
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "links": [],
+          "slot_index": 1
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "LoadImage"
+      },
+      "widgets_values": [
+        "S04.png",
+        "image"
+      ],
+      "title": "载入锁脸锁装关键帧 (S04.png)"
+    },
+    {
+      "id": 9,
+      "type": "CLIPTextEncode",
+      "pos": [
+        760,
+        520
+      ],
+      "size": [
+        580,
+        145
+      ],
+      "flags": {},
+      "order": 8,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "clip",
+          "type": "CLIP",
+          "link": 4
+        }
+      ],
+      "outputs": [
+        {
+          "name": "CONDITIONING",
+          "type": "CONDITIONING",
+          "links": [
+            6
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "CLIPTextEncode"
+      },
+      "widgets_values": [
+        "Gu Xiaozhou speaks urgently directly in frame with natural Mandarin lip-sync tightly matched to his breathless anxious voice, mouth opening expressively on every urgent syllable while exhaling cold white breath mist, thick brows knitted in panic, wide frightened eyes, wiping rain off face; Shen Yan listens silently with lips closed and calm composed gaze. Gu Xiaozhou pants heavily exhaling white mist into the cold rain, hastily wipes rain streaks off his small round face with a muddy sleeve as he speaks urgently with wide frightened eyes, rain pours in thin streams off his bamboo hat brim, Shen Yan holds the umbrella completely steady listening with calm stillness, Cinematic dark Chinese xianxia donghua 2.5D semi-realistic film aesthetic, subtle traditional ink-wash atmospheric depth blended with tactile photorealistic lighting, moody cold slate-blue and damp charcoal color palette, muted desaturated tones, fine rain mist, volumetric cinematic lighting, ultra-detailed skin texture and wet fabric folds, shallow depth of field, 35mm anamorphic lens feel, vertical 9:16 composition, no text, no watermark, no modern elements"
+      ],
+      "title": "神态微表情 + 唇语演技提示词 (示例: S04 顾小舟急报)"
+    },
+    {
+      "id": 10,
+      "type": "CLIPTextEncode",
+      "pos": [
+        760,
+        685
+      ],
+      "size": [
+        580,
+        120
+      ],
+      "flags": {},
+      "order": 9,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "clip",
+          "type": "CLIP",
+          "link": 5
+        }
+      ],
+      "outputs": [
+        {
+          "name": "CONDITIONING",
+          "type": "CONDITIONING",
+          "links": [
+            7
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "CLIPTextEncode"
+      },
+      "widgets_values": [
+        "色调艳丽，过曝，静态，细节模糊不清，字幕，风格，作品，画作，画面，静止，整体发灰，最差质量，低质量，JPEG压缩残留，口型错乱，嘴部畸形，多余的手指，画得不好的脸部，畸形的，毁容的，僵硬死板，静止不动的嘴唇, modern clothes, bright neon colors, plastic doll skin, over-saturated, chibi, cartoonish, flat anime cel shading, blurry face, deformed hands, extra fingers, distorted eyes, inconsistent clothing, text, watermark, subtitle, logo, jitter, flicker, morphing face, lowres, jpeg artifacts"
+      ],
+      "title": "唇语与面部防畸变负向提示词"
+    },
+    {
+      "id": 11,
+      "type": "WanSoundImageToVideo",
+      "pos": [
+        1420,
+        100
+      ],
+      "size": [
+        340,
+        260
+      ],
+      "flags": {},
+      "order": 10,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "positive",
+          "type": "CONDITIONING",
+          "link": 6
+        },
+        {
+          "name": "negative",
+          "type": "CONDITIONING",
+          "link": 7
+        },
+        {
+          "name": "vae",
+          "type": "VAE",
+          "link": 8
+        },
+        {
+          "name": "audio_encoder_output",
+          "type": "AUDIO_ENCODER_OUTPUT",
+          "link": 9,
+          "shape": 7
+        },
+        {
+          "name": "ref_image",
+          "type": "IMAGE",
+          "link": 10,
+          "shape": 7
+        },
+        {
+          "name": "control_video",
+          "type": "IMAGE",
+          "link": null,
+          "shape": 7
+        },
+        {
+          "name": "ref_motion",
+          "type": "IMAGE",
+          "link": null,
+          "shape": 7
+        }
+      ],
+      "outputs": [
+        {
+          "name": "positive",
+          "type": "CONDITIONING",
+          "links": [
+            12
+          ],
+          "slot_index": 0
+        },
+        {
+          "name": "negative",
+          "type": "CONDITIONING",
+          "links": [
+            13
+          ],
+          "slot_index": 1
+        },
+        {
+          "name": "latent",
+          "type": "LATENT",
+          "links": [
+            14
+          ],
+          "slot_index": 2
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "WanSoundImageToVideo"
+      },
+      "widgets_values": [
+        720,
+        1280,
+        77,
+        1
+      ],
+      "title": "Wan 2.2 S2V 音频驱动视频条件 (720x1280, 77帧)"
+    },
+    {
+      "id": 12,
+      "type": "KSampler",
+      "pos": [
+        1420,
+        410
+      ],
+      "size": [
+        340,
+        310
+      ],
+      "flags": {},
+      "order": 11,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 11
+        },
+        {
+          "name": "positive",
+          "type": "CONDITIONING",
+          "link": 12
+        },
+        {
+          "name": "negative",
+          "type": "CONDITIONING",
+          "link": 13
+        },
+        {
+          "name": "latent_image",
+          "type": "LATENT",
+          "link": 14
+        }
+      ],
+      "outputs": [
+        {
+          "name": "LATENT",
+          "type": "LATENT",
+          "links": [
+            15
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "KSampler"
+      },
+      "widgets_values": [
+        202604,
+        "fixed",
+        20,
+        6.0,
+        "euler",
+        "simple",
+        1.0
+      ],
+      "title": "Wan 2.2 S2V 唇语高精度采样 (20步 CFG 6.0)"
+    },
+    {
+      "id": 13,
+      "type": "VAEDecode",
+      "pos": [
+        2140,
+        100
+      ],
+      "size": [
+        180,
+        60
+      ],
+      "flags": {},
+      "order": 12,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "samples",
+          "type": "LATENT",
+          "link": 15
+        },
+        {
+          "name": "vae",
+          "type": "VAE",
+          "link": 16
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            18
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "VAEDecode"
+      },
+      "widgets_values": [],
+      "title": "视频潜空间解码"
+    },
+    {
+      "id": 14,
+      "type": "UpscaleModelLoader",
+      "pos": [
+        2140,
+        220
+      ],
+      "size": [
+        320,
+        70
+      ],
+      "flags": {},
+      "order": 13,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "UPSCALE_MODEL",
+          "type": "UPSCALE_MODEL",
+          "links": [
+            17
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "UpscaleModelLoader"
+      },
+      "widgets_values": [
+        "RealESRGAN_x2plus.pth"
+      ],
+      "title": "加载 2x 超分模型"
+    },
+    {
+      "id": 15,
+      "type": "ImageUpscaleWithModel",
+      "pos": [
+        2500,
+        100
+      ],
+      "size": [
+        260,
+        65
+      ],
+      "flags": {},
+      "order": 14,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "upscale_model",
+          "type": "UPSCALE_MODEL",
+          "link": 17
+        },
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "link": 18
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            19
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "ImageUpscaleWithModel"
+      },
+      "widgets_values": [],
+      "title": "AI 2x 画质超分"
+    },
+    {
+      "id": 16,
+      "type": "ImageScale",
+      "pos": [
+        2500,
+        210
+      ],
+      "size": [
+        320,
+        130
+      ],
+      "flags": {},
+      "order": 15,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "link": 19
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            20
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "ImageScale"
+      },
+      "widgets_values": [
+        "lanczos",
+        1440,
+        2560,
+        "disabled"
+      ],
+      "title": "精确锁定 2K 竖屏 (1440x2560)"
+    },
+    {
+      "id": 17,
+      "type": "CreateVideo",
+      "pos": [
+        2500,
+        380
+      ],
+      "size": [
+        320,
+        150
+      ],
+      "flags": {},
+      "order": 16,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": 20
+        },
+        {
+          "name": "audio",
+          "type": "AUDIO",
+          "link": 21,
+          "shape": 7
+        }
+      ],
+      "outputs": [
+        {
+          "name": "VIDEO",
+          "type": "VIDEO",
+          "links": [
+            22
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "CreateVideo"
+      },
+      "widgets_values": [
+        16.0
+      ],
+      "title": "封装有声唇语视频流 (直连原配音轨)"
+    },
+    {
+      "id": 18,
+      "type": "SaveVideo",
+      "pos": [
+        2500,
+        570
+      ],
+      "size": [
+        340,
+        190
+      ],
+      "flags": {},
+      "order": 17,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "video",
+          "type": "VIDEO",
+          "link": 22
+        }
+      ],
+      "outputs": [],
+      "properties": {
+        "Node name for S&R": "SaveVideo"
+      },
+      "widgets_values": [
+        "kanshanji_ch01/clips_s2v_2k_16fps/S04",
+        "auto",
+        "auto"
+      ],
+      "title": "导出 2K 唇语同步有声 MP4"
+    },
+    {
+      "id": 19,
+      "type": "Note",
+      "pos": [
+        40,
+        860
+      ],
+      "size": [
+        1320,
+        160
+      ],
+      "flags": {},
+      "order": 18,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "properties": {
+        "Node name for S&R": "Note"
+      },
+      "widgets_values": [
+        "【官方原生音频驱动唇语+表情同步工作流（适用于 6 个开口对白镜：S04 / S05 / S07 / S09 / S16 / S17）】\n• 所需模型：diffusion_models/wan2.2_s2v_14B_fp8_scaled.safetensors + audio_encoders/wav2vec2_large_english_fp16.safetensors（UMT5 与 Wan 2.1 VAE 直接复用原 I2V 模型）。\n• LoadAudio 同时接入 AudioEncoderEncode（逐帧驱动嘴型、下颌开合与呼吸表情节奏）与 CreateVideo（原声直出），做到严丝合缝的唇语同步！\n• 帧数按配音时长设定（length = 16 × 秒数，须满足 4n+1，例如 5 秒=81 帧、6 秒=97 帧）；跑 run_ch01_auto.py 会自动测量配音时长并自动烧录逐句简体中文字幕！"
+      ],
+      "title": "Wan 2.2 S2V 14B 音频驱动唇语+表情同步说明",
+      "color": "#432",
+      "bgcolor": "#653"
+    }
+  ],
+  "links": [
+    [
+      1,
+      1,
+      0,
+      2,
+      0,
+      "MODEL"
+    ],
+    [
+      2,
+      5,
+      0,
+      7,
+      0,
+      "AUDIO_ENCODER"
+    ],
+    [
+      3,
+      6,
+      0,
+      7,
+      1,
+      "AUDIO"
+    ],
+    [
+      4,
+      3,
+      0,
+      9,
+      0,
+      "CLIP"
+    ],
+    [
+      5,
+      3,
+      0,
+      10,
+      0,
+      "CLIP"
+    ],
+    [
+      6,
+      9,
+      0,
+      11,
+      0,
+      "CONDITIONING"
+    ],
+    [
+      7,
+      10,
+      0,
+      11,
+      1,
+      "CONDITIONING"
+    ],
+    [
+      8,
+      4,
+      0,
+      11,
+      2,
+      "VAE"
+    ],
+    [
+      9,
+      7,
+      0,
+      11,
+      3,
+      "AUDIO_ENCODER_OUTPUT"
+    ],
+    [
+      10,
+      8,
+      0,
+      11,
+      4,
+      "IMAGE"
+    ],
+    [
+      11,
+      2,
+      0,
+      12,
+      0,
+      "MODEL"
+    ],
+    [
+      12,
+      11,
+      0,
+      12,
+      1,
+      "CONDITIONING"
+    ],
+    [
+      13,
+      11,
+      1,
+      12,
+      2,
+      "CONDITIONING"
+    ],
+    [
+      14,
+      11,
+      2,
+      12,
+      3,
+      "LATENT"
+    ],
+    [
+      15,
+      12,
+      0,
+      13,
+      0,
+      "LATENT"
+    ],
+    [
+      16,
+      4,
+      0,
+      13,
+      1,
+      "VAE"
+    ],
+    [
+      17,
+      14,
+      0,
+      15,
+      0,
+      "UPSCALE_MODEL"
+    ],
+    [
+      18,
+      13,
+      0,
+      15,
+      1,
+      "IMAGE"
+    ],
+    [
+      19,
+      15,
+      0,
+      16,
+      0,
+      "IMAGE"
+    ],
+    [
+      20,
+      16,
+      0,
+      17,
+      0,
+      "IMAGE"
+    ],
+    [
+      21,
+      6,
+      0,
+      17,
+      1,
+      "AUDIO"
+    ],
+    [
+      22,
+      17,
+      0,
+      18,
+      0,
+      "VIDEO"
+    ]
+  ],
+  "groups": [
+    {
+      "id": 1,
+      "title": "步骤1 · 加载 Wan 2.2 S2V 14B 唇语模型与 Wav2Vec2 音频编码器",
+      "bounding": [
+        40,
+        40,
+        660,
+        560
+      ],
+      "color": "#2b4f73",
+      "font_size": 24,
+      "flags": {}
+    },
+    {
+      "id": 2,
+      "title": "步骤2 · 载入本镜中文配音 + 锁脸锁装关键帧 + 神态演技提示词",
+      "bounding": [
+        740,
+        40,
+        620,
+        780
+      ],
+      "color": "#3c6e5c",
+      "font_size": 24,
+      "flags": {}
+    },
+    {
+      "id": 3,
+      "title": "步骤3 · WanSoundImageToVideo 音频驱动口型与表情采样",
+      "bounding": [
+        1400,
+        40,
+        680,
+        780
+      ],
+      "color": "#6e4b3c",
+      "font_size": 24,
+      "flags": {}
+    },
+    {
+      "id": 4,
+      "title": "步骤4 · 原生 2K(1440x2560) 唇语同步有声成片 (零插件)",
+      "bounding": [
+        2120,
+        40,
+        760,
+        780
+      ],
+      "color": "#5c3c6e",
+      "font_size": 24,
+      "flags": {}
+    }
+  ],
+  "config": {},
+  "extra": {
+    "ds": {
+      "scale": 0.7,
+      "offset": [
+        40,
+        40
+      ]
+    },
+    "ue_links": [],
+    "project": "勘山记_第01章_秋雨封井_2K60fps_换装与道具双锁"
+  },
+  "version": 0.4
+}
