@@ -1,0 +1,14 @@
+[
+  {
+    "type": "SentenceBoundary",
+    "start": 0.1,
+    "dur": 3.9989129,
+    "text": "三十八丈井底，灰水如稠油无声。"
+  },
+  {
+    "type": "SentenceBoundary",
+    "start": 4.0489129,
+    "dur": 5.0135868,
+    "text": "阳盐银针入水三息发墨——这是地脉死气反涌。"
+  }
+]

@@ -1,0 +1,14 @@
+[
+  {
+    "type": "SentenceBoundary",
+    "start": 0.1,
+    "dur": 4.3101191,
+    "text": "只探水位井壁，灯焰泛紫立刻拉绳。"
+  },
+  {
+    "type": "SentenceBoundary",
+    "start": 4.3601191,
+    "dur": 5.0595239,
+    "text": "井废便废了，别拿命替陈鹤年填窟窿。"
+  }
+]

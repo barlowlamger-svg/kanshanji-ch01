@@ -1241,23 +1241,23 @@
     },
     "guxiaozhou": {
       "name_zh": "顾小舟（16岁送饭少年）",
-      "edge_voice": "zh-CN-YunyangNeural",
-      "rate": "+10%",
-      "pitch": "+6Hz",
+      "edge_voice": "zh-CN-YunxiaNeural",
+      "rate": "+8%",
+      "pitch": "+2Hz",
       "tone_note": "语速稍急、少年气十足、透着惊慌与热心"
     },
     "zhoubowen": {
       "name_zh": "周伯温（64岁老勘舆师）",
-      "edge_voice": "zh-CN-YunzeNeural",
-      "rate": "-14%",
-      "pitch": "-10Hz",
+      "edge_voice": "zh-CN-YunjianNeural",
+      "rate": "-16%",
+      "pitch": "-14Hz",
       "tone_note": "苍老沙哑、缓慢低沉，平日挑剔平淡，见楔子时透出彻骨寒意"
     },
     "chenhenian": {
       "name_zh": "陈鹤年（52岁圆滑监工）",
-      "edge_voice": "zh-CN-YunjianNeural",
-      "rate": "-2%",
-      "pitch": "+2Hz",
+      "edge_voice": "zh-CN-YunyangNeural",
+      "rate": "-3%",
+      "pitch": "-2Hz",
       "tone_note": "表面客套热络、慢条斯理，话尾绵里藏针"
     }
   },

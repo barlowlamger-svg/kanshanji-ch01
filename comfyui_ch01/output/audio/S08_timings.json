@@ -1,0 +1,14 @@
+[
+  {
+    "type": "SentenceBoundary",
+    "start": 0.1,
+    "dur": 3.6210526,
+    "text": "黑云母片岩粉，只埋在井下三十丈。"
+  },
+  {
+    "type": "SentenceBoundary",
+    "start": 3.6710526,
+    "dur": 3.118421,
+    "text": "陈鹤年，早有人下过井。"
+  }
+]

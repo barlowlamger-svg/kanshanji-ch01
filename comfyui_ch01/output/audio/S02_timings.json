@@ -1,0 +1,14 @@
+[
+  {
+    "type": "SentenceBoundary",
+    "start": 0.1,
+    "dur": 5.3440216,
+    "text": "推门走出的少年名叫沈砚，十八岁，走山学徒。"
+  },
+  {
+    "type": "SentenceBoundary",
+    "start": 5.3940216,
+    "dur": 4.2934781,
+    "text": "立在檐下，先辨风向，再看地气。"
+  }
+]

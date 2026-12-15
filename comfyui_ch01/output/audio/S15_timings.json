@@ -1,0 +1,14 @@
+[
+  {
+    "type": "SentenceBoundary",
+    "start": 0.1,
+    "dur": 2.7081521,
+    "text": "他推说老岩塌裂脱身。"
+  },
+  {
+    "type": "SentenceBoundary",
+    "start": 2.7581521,
+    "dur": 7.2826085,
+    "text": "走出五十步回瞥，棚下笑面已尽数褪净，黑铁核桃死死停在掌心。"
+  }
+]

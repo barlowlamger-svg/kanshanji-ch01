@@ -1,0 +1,14 @@
+[
+  {
+    "type": "SentenceBoundary",
+    "start": 0.1,
+    "dur": 2.45,
+    "text": "绞盘在陈鹤年手里。"
+  },
+  {
+    "type": "SentenceBoundary",
+    "start": 2.5,
+    "dur": 4.8157895,
+    "text": "此刻拎着铁楔上去对质，今夜便要横尸荒坡。"
+  }
+]

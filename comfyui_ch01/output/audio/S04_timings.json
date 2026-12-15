@@ -1,0 +1,20 @@
+[
+  {
+    "type": "SentenceBoundary",
+    "start": 0.1,
+    "dur": 1.3157406,
+    "text": "沈小哥！"
+  },
+  {
+    "type": "SentenceBoundary",
+    "start": 1.3657406,
+    "dur": 1.8518517,
+    "text": "三号井冒灰水了！"
+  },
+  {
+    "type": "SentenceBoundary",
+    "start": 3.2175924,
+    "dur": 4.8032405,
+    "text": "王老六俩人拉上来手腕全是阴霜，昏死过去了！"
+  }
+]

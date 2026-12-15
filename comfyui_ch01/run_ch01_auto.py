@@ -271,26 +271,41 @@ def find_existing_audio(audio_dir: Path, shot_id: str) -> Path | None:
 async def _synth_edge_tts_single(text: str, vc: dict, dest_mp3: Path) -> list[dict]:
     import edge_tts  # type: ignore
 
-    comm = edge_tts.Communicate(
-        text=text,
-        voice=vc["edge_voice"],
-        rate=vc.get("rate", "+0%"),
-        pitch=vc.get("pitch", "+0Hz"),
-    )
-    boundaries: list[dict] = []
-    with dest_mp3.open("wb") as f:
-        async for chunk in comm.stream():
-            ctype = chunk.get("type")
-            if ctype == "audio":
-                f.write(chunk["data"])
-            elif ctype in ("WordBoundary", "SentenceBoundary"):
-                boundaries.append({
-                    "type": ctype,
-                    "start": float(chunk.get("offset", 0)) / 10_000_000.0,
-                    "dur": float(chunk.get("duration", 0)) / 10_000_000.0,
-                    "text": str(chunk.get("text", "")),
-                })
-    return boundaries
+    last_exc: Exception | None = None
+    for attempt in range(1, 5):
+        tmp_mp3 = dest_mp3.with_suffix(".tmp.mp3")
+        boundaries: list[dict] = []
+        try:
+            comm = edge_tts.Communicate(
+                text=text,
+                voice=vc["edge_voice"],
+                rate=vc.get("rate", "+0%"),
+                pitch=vc.get("pitch", "+0Hz"),
+            )
+            with tmp_mp3.open("wb") as f:
+                async for chunk in comm.stream():
+                    ctype = chunk.get("type")
+                    if ctype == "audio":
+                        f.write(chunk["data"])
+                    elif ctype in ("WordBoundary", "SentenceBoundary"):
+                        boundaries.append({
+                            "type": ctype,
+                            "start": float(chunk.get("offset", 0)) / 10_000_000.0,
+                            "dur": float(chunk.get("duration", 0)) / 10_000_000.0,
+                            "text": str(chunk.get("text", "")),
+                        })
+            if tmp_mp3.exists() and tmp_mp3.stat().st_size > 500:
+                tmp_mp3.replace(dest_mp3)
+                await asyncio.sleep(0.5)
+                return boundaries
+            raise RuntimeError("生成的音频为空")
+        except Exception as exc:
+            last_exc = exc
+            tmp_mp3.unlink(missing_ok=True)
+            wait_s = 1.5 * attempt
+            print(f"    [重试 {attempt}/4] TTS 临时波动，{wait_s:.1f}s 后重试...")
+            await asyncio.sleep(wait_s)
+    raise RuntimeError(f"edge-tts 合成失败: {last_exc}")
 
 
 async def _synth_edge_tts_shot(vo_segments: list[dict], voice_cast: dict, dest_mp3: Path) -> None:

@@ -1,0 +1,14 @@
+[
+  {
+    "type": "SentenceBoundary",
+    "start": 0.1,
+    "dur": 3.6210526,
+    "text": "灯焰泛青未紫，无绝命毒瘴。"
+  },
+  {
+    "type": "SentenceBoundary",
+    "start": 3.6710526,
+    "dur": 6.4473685,
+    "text": "小舟，三长拉上，两短停稳，半柱香无动静径去报官。"
+  }
+]
