@@ -1,0 +1,80 @@
+[Script Info]
+Title: 勘山记 第一章 秋雨封井 (简体中文逐句对齐字幕)
+ScriptType: v4.00+
+PlayResX: 1440
+PlayResY: 2560
+WrapStyle: 1
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Narrator,Noto Sans CJK SC,58,&H00DCE5EB,&H000000FF,&H2010151C,&H700A0D12,0,0,0,0,100,100,2,0,1,3.2,1.6,2,90,90,245,1
+Style: ShenYan,Noto Sans CJK SC,62,&H00FFF6EC,&H000000FF,&H100E141C,&H700A0D12,-1,0,0,0,100,100,2,0,1,3.6,1.8,2,90,90,245,1
+Style: InnerThought,Noto Sans CJK SC,58,&H00F2DFC4,&H000000FF,&H20121822,&H700A0D12,0,-1,0,0,100,100,2,0,1,3.0,1.5,2,90,90,245,1
+Style: ZhouBowen,Noto Sans CJK SC,62,&H00C8E0F0,&H000000FF,&H1012110E,&H700A0D12,-1,0,0,0,100,100,2,0,1,3.6,1.8,2,90,90,245,1
+Style: ChenHenian,Noto Sans CJK SC,62,&H00B8DCF5,&H000000FF,&H1012110E,&H700A0D12,-1,0,0,0,100,100,2,0,1,3.6,1.8,2,90,90,245,1
+Style: GuXiaozhou,Noto Sans CJK SC,62,&H00DCF5FF,&H000000FF,&H100E141C,&H700A0D12,-1,0,0,0,100,100,2,0,1,3.6,1.8,2,90,90,245,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.25,0:00:01.82,Narrator,,0,0,0,,{\fad(80,80)}九月的青崖县，
+Dialogue: 0,0:00:01.86,0:00:04.65,Narrator,,0,0,0,,{\fad(80,80)}冷雨断断续续下了七日。
+Dialogue: 0,0:00:05.00,0:00:06.48,Narrator,,0,0,0,,{\fad(80,80)}推门走出的少年名叫沈砚，
+Dialogue: 0,0:00:06.52,0:00:07.59,Narrator,,0,0,0,,{\fad(80,80)}十八岁，走山学徒。
+Dialogue: 0,0:00:07.63,0:00:09.40,Narrator,,0,0,0,,{\fad(80,80)}立在檐下，先辨风向，再看地气。
+Dialogue: 0,0:00:09.75,0:00:11.53,InnerThought,,0,0,0,,{\fad(80,80)}（连虫鱼都往泥里躲……）
+Dialogue: 0,0:00:11.57,0:00:14.15,InnerThought,,0,0,0,,{\fad(80,80)}（青崖的地气，又往下沉了半寸。）
+Dialogue: 0,0:00:14.25,0:00:15.76,GuXiaozhou,,0,0,0,,{\fad(80,80)}顾小舟：沈小哥！三号井冒灰水了！
+Dialogue: 0,0:00:15.80,0:00:16.92,GuXiaozhou,,0,0,0,,{\fad(80,80)}王老六俩人拉上来，
+Dialogue: 0,0:00:16.96,0:00:18.65,GuXiaozhou,,0,0,0,,{\fad(80,80)}手腕全是阴霜，昏死过去了！
+Dialogue: 0,0:00:19.00,0:00:19.84,ZhouBowen,,0,0,0,,{\fad(80,80)}周伯温：只探水位井壁，
+Dialogue: 0,0:00:19.88,0:00:21.09,ZhouBowen,,0,0,0,,{\fad(80,80)}灯焰泛紫立刻拉绳。
+Dialogue: 0,0:00:21.13,0:00:21.84,ZhouBowen,,0,0,0,,{\fad(80,80)}井废便废了，
+Dialogue: 0,0:00:21.88,0:00:23.40,ZhouBowen,,0,0,0,,{\fad(80,80)}别拿命替陈鹤年填窟窿。
+Dialogue: 0,0:00:24.00,0:00:25.09,Narrator,,0,0,0,,{\fad(80,80)}县西荒坡三号井，
+Dialogue: 0,0:00:25.13,0:00:26.66,Narrator,,0,0,0,,{\fad(80,80)}灰雾贴地而行，草叶尽卷，
+Dialogue: 0,0:00:26.70,0:00:28.40,Narrator,,0,0,0,,{\fad(80,80)}十余名井工无一敢近前。
+Dialogue: 0,0:00:28.50,0:00:29.06,ChenHenian,,0,0,0,,{\fad(80,80)}陈鹤年：沈小先生，
+Dialogue: 0,0:00:29.10,0:00:30.41,ChenHenian,,0,0,0,,{\fad(80,80)}三号井脉绝翻了点臭水，
+Dialogue: 0,0:00:30.45,0:00:31.77,ChenHenian,,0,0,0,,{\fad(80,80)}签个封井勘单填死便罢，
+Dialogue: 0,0:00:31.81,0:00:32.90,ChenHenian,,0,0,0,,{\fad(80,80)}省得周老哥操心。
+Dialogue: 0,0:00:33.50,0:00:36.08,InnerThought,,0,0,0,,{\fad(80,80)}（黑云母片岩粉，只埋在井下三十丈。）
+Dialogue: 0,0:00:36.12,0:00:37.90,InnerThought,,0,0,0,,{\fad(80,80)}（陈鹤年，早有人下过井。）
+Dialogue: 0,0:00:38.00,0:00:39.55,ShenYan,,0,0,0,,{\fad(80,80)}沈砚：灯焰泛青未紫，无绝命毒瘴。
+Dialogue: 0,0:00:39.59,0:00:40.90,ShenYan,,0,0,0,,{\fad(80,80)}小舟，三长拉上，两短停稳，
+Dialogue: 0,0:00:40.94,0:00:42.40,ShenYan,,0,0,0,,{\fad(80,80)}半柱香无动静，径去报官。
+Dialogue: 0,0:00:43.00,0:00:44.55,Narrator,,0,0,0,,{\fad(80,80)}井下二十余丈，聚灵苔尽数焦卷，
+Dialogue: 0,0:00:44.59,0:00:45.67,Narrator,,0,0,0,,{\fad(80,80)}盲眼岩螈死攀干缝。
+Dialogue: 0,0:00:45.71,0:00:47.40,Narrator,,0,0,0,,{\fad(80,80)}生灵避害，比修士的嘴诚实得多。
+Dialogue: 0,0:00:47.75,0:00:49.50,Narrator,,0,0,0,,{\fad(80,80)}三十八丈井底，灰水如稠油无声。
+Dialogue: 0,0:00:49.54,0:00:50.93,Narrator,,0,0,0,,{\fad(80,80)}阳盐银针入水三息发墨——
+Dialogue: 0,0:00:50.97,0:00:52.15,Narrator,,0,0,0,,{\fad(80,80)}这是地脉死气反涌。
+Dialogue: 0,0:00:52.50,0:00:53.88,Narrator,,0,0,0,,{\fad(80,80)}虎口旧疤微凉，照微初启。
+Dialogue: 0,0:00:53.92,0:00:55.56,Narrator,,0,0,0,,{\fad(80,80)}青崖残存灵气，竟顺着西南暗隙，
+Dialogue: 0,0:00:55.60,0:00:56.90,Narrator,,0,0,0,,{\fad(80,80)}被人硬生生倒吸抽空！
+Dialogue: 0,0:00:57.25,0:00:58.52,Narrator,,0,0,0,,{\fad(80,80)}法器削平的人工暗隙里，
+Dialogue: 0,0:00:58.56,0:01:00.19,Narrator,,0,0,0,,{\fad(80,80)}他撬出半枚带古符纹的玄铁楔，
+Dialogue: 0,0:01:00.23,0:01:01.65,Narrator,,0,0,0,,{\fad(80,80)}断口发亮，崩裂不过十日。
+Dialogue: 0,0:01:02.00,0:01:03.37,InnerThought,,0,0,0,,{\fad(80,80)}（绞盘在陈鹤年手里。）
+Dialogue: 0,0:01:03.41,0:01:04.95,InnerThought,,0,0,0,,{\fad(80,80)}（此刻拎着铁楔上去对质，）
+Dialogue: 0,0:01:04.99,0:01:06.40,InnerThought,,0,0,0,,{\fad(80,80)}（今夜便要横尸荒坡。）
+Dialogue: 0,0:01:06.75,0:01:08.01,Narrator,,0,0,0,,{\fad(80,80)}他推说老岩塌裂脱身。
+Dialogue: 0,0:01:08.05,0:01:09.69,Narrator,,0,0,0,,{\fad(80,80)}走出五十步回瞥，棚下笑面尽褪，
+Dialogue: 0,0:01:09.73,0:01:11.15,Narrator,,0,0,0,,{\fad(80,80)}黑铁核桃死死停在掌心。
+Dialogue: 0,0:01:11.25,0:01:11.96,ZhouBowen,,0,0,0,,{\fad(80,80)}周伯温：三十年了……
+Dialogue: 0,0:01:12.00,0:01:13.52,ZhouBowen,,0,0,0,,{\fad(80,80)}我躲到青崖这种穷乡僻壤，
+Dialogue: 0,0:01:13.56,0:01:15.65,ZhouBowen,,0,0,0,,{\fad(80,80)}他们的楔子，到底还是钉进了这里。
+Dialogue: 0,0:01:16.00,0:01:17.19,ZhouBowen,,0,0,0,,{\fad(80,80)}周伯温：趁城东李掌柜还没落门板，
+Dialogue: 0,0:01:17.23,0:01:18.83,ZhouBowen,,0,0,0,,{\fad(80,80)}再抓三副药，把赊他的三十文结清。
+Dialogue: 0,0:01:18.87,0:01:20.40,ZhouBowen,,0,0,0,,{\fad(80,80)}人活一世，最忌死前留着糊涂账。
+Dialogue: 0,0:01:21.00,0:01:22.61,Narrator,,0,0,0,,{\fad(80,80)}归途夜风忽带清苦焦味——
+Dialogue: 0,0:01:22.65,0:01:24.28,Narrator,,0,0,0,,{\fad(80,80)}那是陈年桑皮纸与松烟墨，
+Dialogue: 0,0:01:24.32,0:01:25.40,Narrator,,0,0,0,,{\fad(80,80)}烧尽后的余息。
+Dialogue: 0,0:01:25.75,0:01:26.98,Narrator,,0,0,0,,{\fad(80,80)}将熄炭光里，师父端坐藤椅，
+Dialogue: 0,0:01:27.02,0:01:27.80,Narrator,,0,0,0,,{\fad(80,80)}已然无声坐化。
+Dialogue: 0,0:01:27.84,0:01:28.53,Narrator,,0,0,0,,{\fad(80,80)}沈砚没有喊叫，
+Dialogue: 0,0:01:28.57,0:01:30.15,Narrator,,0,0,0,,{\fad(80,80)}只在冷砖上，安静地磕了三个头。
+Dialogue: 0,0:01:30.50,0:01:31.90,Narrator,,0,0,0,,{\fad(80,80)}穿堂风卷散纸灰，露出半角火漆残图——
+Dialogue: 0,0:01:31.94,0:01:32.92,Narrator,,0,0,0,,{\fad(80,80)}朱砂墨线自青崖井底破土，
+Dialogue: 0,0:01:32.96,0:01:33.59,Narrator,,0,0,0,,{\fad(80,80)}跨越三百里山河，
+Dialogue: 0,0:01:33.63,0:01:34.90,Narrator,,0,0,0,,{\fad(80,80)}死死扎进云海之上的玄微主脉！

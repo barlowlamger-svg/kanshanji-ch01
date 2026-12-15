@@ -1,0 +1,141 @@
+{
+  "1": {
+    "class_type": "UNETLoader",
+    "inputs": {
+      "unet_name": "flux1-dev-kontext_fp8_scaled.safetensors",
+      "weight_dtype": "default"
+    },
+    "_meta": {
+      "title": "Load FLUX Kontext UNET"
+    }
+  },
+  "2": {
+    "class_type": "DualCLIPLoader",
+    "inputs": {
+      "clip_name1": "clip_l.safetensors",
+      "clip_name2": "t5xxl_fp8_e4m3fn_scaled.safetensors",
+      "type": "flux",
+      "device": "default"
+    },
+    "_meta": {
+      "title": "Load Dual CLIP"
+    }
+  },
+  "3": {
+    "class_type": "VAELoader",
+    "inputs": {
+      "vae_name": "ae.safetensors"
+    },
+    "_meta": {
+      "title": "Load FLUX VAE"
+    }
+  },
+  "4": {
+    "class_type": "CLIPTextEncode",
+    "inputs": {
+      "text": "Professional film production prop reference sheet for a dark realistic Chinese xianxia movie, clean neutral light gray studio background, photorealistic tactile material rendering, soft even studio lighting, displaying six traditional ancient Chinese surveyor tools cleanly separated with strictly NO text or labels: TOP LEFT an open rectangular tung-oil varnished dark green-bamboo surveyor chest showing wooden compartments with rolled yellowed mulberry paper maps, charcoal sticks, a small linen lime-powder sack, and two weathered yellow paper talismans; TOP CENTER a palm-sized antique tarnished brass windproof gas-test lantern with thin mica glass panels showing a small orange flame rimmed with faint pale cyan glow and a braided hemp hanging loop; TOP RIGHT an antique brass-rimmed dark wooden Chinese compass (luopan) with weathered dial; BOTTOM LEFT three slender polished silver testing needles beside a folded gray cloth needle roll with one needle tip tarnished pitch-black ink; BOTTOM CENTER a 1-foot forged dark iron pry-bar chisel next to a traditional dark brown oiled-paper bamboo rain umbrella; BOTTOM RIGHT two glossy dark patina black iron hand-walnuts side by side. Ultra crisp realism, no text, no watermark.",
+      "clip": [
+        "2",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "Prompt"
+    }
+  },
+  "5": {
+    "class_type": "FluxGuidance",
+    "inputs": {
+      "conditioning": [
+        "4",
+        0
+      ],
+      "guidance": 3.5
+    },
+    "_meta": {
+      "title": "FluxGuidance"
+    }
+  },
+  "6": {
+    "class_type": "ConditioningZeroOut",
+    "inputs": {
+      "conditioning": [
+        "4",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "Negative ZeroOut"
+    }
+  },
+  "7": {
+    "class_type": "EmptySD3LatentImage",
+    "inputs": {
+      "width": 1392,
+      "height": 752,
+      "batch_size": 1
+    },
+    "_meta": {
+      "title": "Latent"
+    }
+  },
+  "8": {
+    "class_type": "KSampler",
+    "inputs": {
+      "model": [
+        "1",
+        0
+      ],
+      "positive": [
+        "5",
+        0
+      ],
+      "negative": [
+        "6",
+        0
+      ],
+      "latent_image": [
+        "7",
+        0
+      ],
+      "seed": 100301,
+      "steps": 25,
+      "cfg": 1.0,
+      "sampler_name": "euler",
+      "scheduler": "simple",
+      "denoise": 1.0
+    },
+    "_meta": {
+      "title": "KSampler"
+    }
+  },
+  "9": {
+    "class_type": "VAEDecode",
+    "inputs": {
+      "samples": [
+        "8",
+        0
+      ],
+      "vae": [
+        "3",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "VAEDecode"
+    }
+  },
+  "10": {
+    "class_type": "SaveImage",
+    "inputs": {
+      "images": [
+        "9",
+        0
+      ],
+      "filename_prefix": "kanshanji_ch01/props/props_surveyor_tools"
+    },
+    "_meta": {
+      "title": "SaveImage"
+    }
+  }
+}

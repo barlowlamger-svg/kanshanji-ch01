@@ -1,0 +1,1332 @@
+{
+  "project": {
+    "title_zh": "勘山记",
+    "chapter_id": "ch01",
+    "chapter_title_zh": "第一章 秋雨封井",
+    "aspect_ratio": "9:16",
+    "target_output": {
+      "width": 1440,
+      "height": 2560,
+      "fps": 60,
+      "label": "2K Vertical 60fps (1440x2560)"
+    },
+    "generation_presets": {
+      "standard_24gb": {
+        "keyframe_width": 752,
+        "keyframe_height": 1392,
+        "i2v_width": 720,
+        "i2v_height": 1280,
+        "i2v_frames": 81,
+        "i2v_native_fps": 16,
+        "upscale_width": 1440,
+        "upscale_height": 2560,
+        "target_fps": 60
+      },
+      "low_vram_16gb": {
+        "keyframe_width": 752,
+        "keyframe_height": 1392,
+        "i2v_width": 480,
+        "i2v_height": 832,
+        "i2v_frames": 81,
+        "i2v_native_fps": 16,
+        "upscale_width": 1440,
+        "upscale_height": 2560,
+        "target_fps": 60
+      }
+    },
+    "global_style_prefix": "Cinematic dark Chinese xianxia donghua 2.5D semi-realistic film aesthetic, subtle traditional ink-wash atmospheric depth blended with tactile photorealistic lighting, moody cold slate-blue and damp charcoal color palette, muted desaturated tones, fine rain mist, volumetric cinematic lighting, ultra-detailed skin texture and wet fabric folds, shallow depth of field, 35mm anamorphic lens feel, vertical 9:16 composition, no text, no watermark, no modern elements",
+    "global_negative_prompt": "modern clothes, bright neon colors, plastic doll skin, over-saturated, chibi, cartoonish, flat anime cel shading, blurry face, deformed hands, extra fingers, distorted eyes, inconsistent clothing, text, watermark, subtitle, logo, jitter, flicker, morphing face, lowres, jpeg artifacts",
+    "lipsync_engine": {
+      "model": "wan2.2_s2v_14B_fp8_scaled.safetensors",
+      "audio_encoder": "wav2vec2_large_english_fp16.safetensors",
+      "text_encoder": "umt5_xxl_fp8_e4m3fn_scaled.safetensors",
+      "vae": "wan_2.1_vae.safetensors",
+      "note_zh": "开口对白镜(on_screen_lipsync)自动由配音音频经 Wav2Vec2 驱动 Wan 2.2 S2V 14B 实现唇语+神态表情同步；旁白/内心戏(narration/inner_monologue)走 Wan 2.2 I2V 闭口神态演戏防止瞎张嘴。"
+    },
+    "subtitle_style": {
+      "language": "zh-Hans",
+      "canvas": [
+        1440,
+        2560
+      ],
+      "safe_margin_v": 240,
+      "max_chars_per_line": 16,
+      "speaker_styles": {
+        "narrator": {
+          "label_zh": "旁白",
+          "ass_style": "Narrator",
+          "primary_color": "&H00DCE5EB",
+          "italic": 0
+        },
+        "shenyan": {
+          "label_zh": "沈砚",
+          "ass_style": "ShenYan",
+          "primary_color": "&H00FFF6EC",
+          "italic": 0
+        },
+        "shenyan_os": {
+          "label_zh": "沈砚(内心)",
+          "ass_style": "InnerThought",
+          "primary_color": "&H00F2DFC4",
+          "italic": 1
+        },
+        "zhoubowen": {
+          "label_zh": "周伯温",
+          "ass_style": "ZhouBowen",
+          "primary_color": "&H00C8E0F0",
+          "italic": 0
+        },
+        "chenhenian": {
+          "label_zh": "陈鹤年",
+          "ass_style": "ChenHenian",
+          "primary_color": "&H00B8DCF5",
+          "italic": 0
+        },
+        "guxiaozhou": {
+          "label_zh": "顾小舟",
+          "ass_style": "GuXiaozhou",
+          "primary_color": "&H00DCF5FF",
+          "italic": 0
+        }
+      }
+    }
+  },
+  "characters": [
+    {
+      "id": "shenyan",
+      "name_zh": "沈砚",
+      "role": "男主（18岁，冷静走山学徒）",
+      "ref_filename": "char_shenyan.png",
+      "seed": 100101,
+      "face_and_body_anchor": "18-year-old East Asian young man named Shen Yan, lean narrow oval face with sharp clean jawline and subtly defined cheekbones, slightly prominent brow ridge, narrow cool dark phoenix eyes with deep obsidian pupils and calm unblinking gaze, straight refined nose, thin lightly pressed lips, pale cool-toned complexion weathered by mountain wind, long black hair loosely tied back with a smooth dark ebony hairpin with several damp stray strands clinging to pale temples, wearing a worn crow-blue coarse linen traditional Chinese robe (zhiduo) with cuffs neatly bound at the wrists by gray cloth wraps, carrying a tung-oil varnished aged green-bamboo surveyor box strapped across his back, faint 1-inch pale gray dry-riverbed scar on the webbing between right thumb and index finger",
+      "character_sheet_prompt": "Master character reference portrait sheet for video consistency, vertical 9:16 medium close-up front-facing three-quarter view against a neutral overcast mist-gray stone courtyard backdrop, 18-year-old East Asian young man, lean narrow oval face with sharp clean jawline and subtly defined cheekbones, slightly prominent brow ridge, narrow cool dark phoenix eyes with deep obsidian pupils and calm observant gaze, straight nose, thin pressed lips, pale cool-toned skin, long black hair loosely tied with a worn dark ebony wooden hairpin with damp black strands near temples, wearing a faded crow-blue coarse linen traditional Chinese scholar-surveyor robe with gray cloth wrist bindings and a varnished green-bamboo surveyor chest strap, subtle faint pale gray scar at right thumb webbing visible as hand rests on strap, soft overcast diffuse lighting, ultra crisp facial anatomy and fabric detail, cinematic dark Chinese xianxia 2.5D semi-realistic film aesthetic, no text, no watermark",
+      "turnaround_filename": "turnaround_shenyan.png"
+    },
+    {
+      "id": "zhoubowen",
+      "name_zh": "周伯温",
+      "role": "师父（64岁，老勘舆师）",
+      "ref_filename": "char_zhoubowen.png",
+      "seed": 100102,
+      "face_and_body_anchor": "64-year-old frail East Asian elderly master surveyor named Zhou Bowen, gaunt elongated rectangular face with deeply sunken cheeks and high wind-carved cheekbones, drooping salt-and-pepper bushy eyebrows, deep-set shadowed eye sockets with layered knife-carved crow's-feet wrinkles, neatly trimmed short gray-white goatee beard, dry pale bluish-gray cracked lips, stooped frail frame wearing a faded pilling dark navy padded cotton robe with a worn gray-brown wool blanket draped across his knees",
+      "character_sheet_prompt": "Master character reference portrait sheet for video consistency, vertical 9:16 medium close-up front-facing three-quarter view against a dim warm clay-wall interior with soft charcoal brazier rim light, 64-year-old gaunt East Asian elderly man, lean elongated rectangular face with hollow sunken cheeks and prominent high cheekbones like weathered cliff stone, drooping gray-white eyebrows, deep-set shadowed eyes half-lidded with sharp inner gleam and deep layered wrinkles, neatly trimmed short gray-white goatee, dry cracked lips, frail slightly stooped shoulders wearing an old faded dark navy cotton-padded traditional Chinese jacket and gray-brown wool lap blanket, ultra detailed aged skin texture and woven fabric, cinematic dark Chinese xianxia 2.5D semi-realistic film aesthetic, no text, no watermark",
+      "turnaround_filename": "turnaround_zhoubowen.png"
+    },
+    {
+      "id": "chenhenian",
+      "name_zh": "陈鹤年",
+      "role": "灵井监工（50余岁，地方老狐狸）",
+      "ref_filename": "char_chenhenian.png",
+      "seed": 100103,
+      "face_and_body_anchor": "52-year-old slightly plump East Asian middle-aged overseer named Chen Henian, broad rounded square face (guozilian) with fair mildly rosy well-fed skin, fleshy cheeks, rounded blunt nose, cunning narrow slit eyes crinkling with deep crow's-feet when smiling falsely, three neatly groomed strands of black beard streaked with silver threads on chin, wearing an expensive dark charcoal patterned silk round-collar robe layered under a sleeveless dark waistcoat trimmed with mouse-gray fur, holding two glossy patina black iron walnuts in his left palm",
+      "character_sheet_prompt": "Master character reference portrait sheet for video consistency, vertical 9:16 medium close-up front-facing three-quarter view under overcast rainy wooden shed lighting, 52-year-old slightly stout East Asian middle-aged official overseer, broad rounded square face with fair slightly rosy skin, fleshy cheeks, blunt rounded nose, narrow shrewd eyes with sly half-smile and deep crow's-feet, three sleek black-and-silver groomed chin beard strands, wearing a dark obsidian patterned silk traditional Chinese robe with a mouse-gray fur-trimmed sleeveless vest, left hand rolling two glossy black patina iron walnuts, ultra detailed skin and silk brocade texture, cinematic dark Chinese xianxia 2.5D semi-realistic film aesthetic, no text, no watermark",
+      "turnaround_filename": "turnaround_chenhenian.png"
+    },
+    {
+      "id": "guxiaozhou",
+      "name_zh": "顾小舟",
+      "role": "送饭少年（16岁，热心脚夫）",
+      "ref_filename": "char_guxiaozhou.png",
+      "seed": 100104,
+      "face_and_body_anchor": "16-year-old sun-tanned wiry East Asian village boy named Gu Xiaozhou, thin dark-skinned small round face tapering to a pointed chin, thick dark eyebrows, lively wide alert eyes like a forest squirrel, light sun freckles scattered across the bridge of his nose, slightly prominent canine teeth when speaking excitedly, wearing a weathered blackened bamboo rain hat, patched coarse brown cloth short tunic, carrying an empty bamboo shoulder pole",
+      "character_sheet_prompt": "Master character reference portrait sheet for video consistency, vertical 9:16 medium close-up front-facing three-quarter view against a misty rainy muddy lane, 16-year-old wiry tanned East Asian teenage village boy, thin small round face with pointed chin, thick expressive eyebrows, bright wide alert eyes, subtle freckles across nose bridge, slightly prominent canine teeth in an earnest anxious expression, wearing a darkened worn woven bamboo conical rain hat dripping water and a patched coarse brown cloth traditional short tunic with a bamboo shoulder pole, soft overcast rain lighting, cinematic dark Chinese xianxia 2.5D semi-realistic film aesthetic, no text, no watermark",
+      "turnaround_filename": "turnaround_guxiaozhou.png"
+    }
+  ],
+  "shots": [
+    {
+      "shot_id": "S01",
+      "act": "第一幕·秋雨异象",
+      "title_zh": "铅云青崖与檐水寒鸦",
+      "duration_sec": 5.0,
+      "characters": [],
+      "seed": 202601,
+      "camera_movement": "Slow vertical tilt down from low lead-gray clouds scraping dark mountain ridge to mossy eaves and wet black crow on gnarled locust branch",
+      "keyframe_prompt_en": "Vertical 9:16 establishing shot of an ancient remote Chinese mountain town in late autumn rain, low lead-gray heavy clouds scraping dark brown pine mountain ridge, damp pale fog tangled in yellowing pines, foreground dark green moss-covered clay roof eaves dripping crystal raindrops into worn blue-stone steps creating concentric water ripples, a wet-feathered black crow perched hunched on a dark gnarled locust tree branch staring silently toward a wooden doorway",
+      "motion_prompt_en": "Fine slanted autumn rain falls steadily through drifting pale mountain mist, clear raindrops drop from mossy roof tiles creating expanding concentric ripples in the stone puddle, the wet black crow on the gnarled branch suddenly shakes its wings spraying fine cold water droplets into the air and tilts its dark glossy eye downward, slow subtle camera tilt down, natural atmospheric physics",
+      "narration_zh": "九月的青崖县，冷雨断断续续下了七日。",
+      "dialogue_zh": "",
+      "sfx_cue": "细密秋雨、檐水滴石、寒鸦抖翅",
+      "voiceover": [
+        {
+          "speaker": "narrator",
+          "text": "九月的青崖县，冷雨断断续续下了七日。",
+          "emotion": "沉静低缓"
+        }
+      ],
+      "wardrobe_state_zh": "纯环境生态空镜（无人物）",
+      "active_tools_props": [
+        "青苔瓦当",
+        "寒鸦",
+        "青石阶水洼"
+      ],
+      "ref_chain": [],
+      "speech_mode": "narration",
+      "speaking_character": "",
+      "expression_acting_zh": "纯环境生态空镜，寒鸦抖翅睨视门扉，无开口人物",
+      "expression_acting_en": "atmospheric ecological shot, no human speaking, wet crow flicking droplets with sharp alert dark eye",
+      "subtitle_lines": [
+        {
+          "speaker": "narrator",
+          "text": "九月的青崖县，",
+          "emotion": "沉静起势"
+        },
+        {
+          "speaker": "narrator",
+          "text": "冷雨断断续续下了七日。",
+          "emotion": "低缓落定"
+        }
+      ]
+    },
+    {
+      "shot_id": "S02",
+      "act": "第一幕·秋雨异象",
+      "title_zh": "青衫少年推门观风",
+      "duration_sec": 5.0,
+      "characters": [
+        "shenyan"
+      ],
+      "seed": 202602,
+      "camera_movement": "Slow push-in medium portrait shot under wooden eaves as Shen Yan opens oiled-paper umbrella and inspects sky",
+      "keyframe_prompt_en": "Keep the exact face, hairstyle, ebony hairpin, crow-blue linen robe, gray wrist wraps, and pale gray scar on right thumb webbing of the young man from the reference image. Vertical 9:16 medium close-up under rain-soaked dark wooden eaves, 18-year-old Shen Yan stepping out of a weathered clay courtyard doorway, narrow lean oval face cool and calm, dark phoenix eyes looking up steadily at overcast rain sky, damp black hair strands stuck to pale temple, right hand adjusting oiled-paper umbrella ribs revealing the faint pale gray scar at thumb webbing, green-bamboo surveyor box strapped behind shoulders",
+      "motion_prompt_en": "Shen Yan calmly raises his oiled-paper umbrella under the dripping eaves, subtle breeze moves damp black hair strands across his pale temple, his narrow dark eyes shift calmly upward observing wind direction with minimal blinking, fine rain mist drifts past the dark eaves, gentle cinematic push-in",
+      "narration_zh": "推门走出的少年名叫沈砚，十八岁，走山学徒。立在檐下，先辨风向，再看地气。",
+      "dialogue_zh": "",
+      "sfx_cue": "木门轻推、撑开油纸伞声",
+      "voiceover": [
+        {
+          "speaker": "narrator",
+          "text": "推门走出的少年名叫沈砚，十八岁，走山学徒。立在檐下，先辨风向，再看地气。",
+          "emotion": "克制平稳"
+        }
+      ],
+      "wardrobe_state_zh": "沈砚：行山鸦青直裰 + 灰布扎腕 + 背青竹勘舆箱",
+      "active_tools_props": [
+        "桐油纸伞",
+        "青竹勘舆箱"
+      ],
+      "ref_chain": [
+        "char_shenyan.png",
+        "turnaround_shenyan.png",
+        "props_surveyor_tools.png"
+      ],
+      "speech_mode": "narration",
+      "speaking_character": "",
+      "expression_acting_zh": "沈砚闭口沉静，极少眨眼，抬眸辨风观天，眉宇清冷克制",
+      "expression_acting_en": "Shen Yan keeps lips calmly closed and silent without speaking, cool restrained micro-expression, narrow dark phoenix eyes glancing calmly upward assessing wind direction with minimal blinking",
+      "subtitle_lines": [
+        {
+          "speaker": "narrator",
+          "text": "推门走出的少年名叫沈砚，",
+          "emotion": "克制介绍"
+        },
+        {
+          "speaker": "narrator",
+          "text": "十八岁，走山学徒。",
+          "emotion": "沉稳停顿"
+        },
+        {
+          "speaker": "narrator",
+          "text": "立在檐下，先辨风向，再看地气。",
+          "emotion": "冷静收束"
+        }
+      ]
+    },
+    {
+      "shot_id": "S03",
+      "act": "第一幕·秋雨异象",
+      "title_zh": "铅灰灵稻与淤泥泥鳅",
+      "duration_sec": 5.0,
+      "characters": [],
+      "seed": 202603,
+      "camera_movement": "Low-angle macro pan from drooping pale-gray spirit rice stalks down into murky muddy ditch with motionless gray loaches",
+      "keyframe_prompt_en": "Vertical 9:16 ecological close-up in cold autumn rain outside a mud courtyard wall, drooping stalks of unnaturally lead-gray wilted spirit rice heavy with rainwater beads in upper frame, lower frame showing a shallow murky rainwater irrigation ditch where two finger-thick gray loaches press completely motionless against the dark silt bottom, raindrop impacts rippling the dull water surface above them, eerie muted desaturated cold blue-gray palette",
+      "motion_prompt_en": "Raindrops pelt the dull murky ditch water creating tiny rings while drooping pale-gray rice leaves sway heavily in cold northwest gusts, beneath the water surface the two gray loaches remain eerily frozen pressed flat into dark mud without fleeing, slow subtle downward camera glide",
+      "narration_zh": "",
+      "dialogue_zh": "沈砚：“连虫鱼都往泥里躲……青崖的地气，又往下沉了半寸。”",
+      "sfx_cue": "冷风拂稻、雨打浑水",
+      "voiceover": [
+        {
+          "speaker": "shenyan",
+          "text": "连虫鱼都往泥里躲……青崖的地气，又往下沉了半寸。",
+          "emotion": "冷静低语"
+        }
+      ],
+      "wardrobe_state_zh": "纯生态特写空镜（铅灰灵稻与淤泥泥鳅）",
+      "active_tools_props": [
+        "铅灰枯灵稻",
+        "浑浊田沟灰泥鳅"
+      ],
+      "ref_chain": [],
+      "speech_mode": "inner_monologue",
+      "speaking_character": "shenyan",
+      "expression_acting_zh": "纯生态特写配沈砚内心独白（画外音，无露脸开口）",
+      "expression_acting_en": "ecological macro shot paired with off-screen inner monologue, eerie motionless loaches pressed into mud under pelting rain",
+      "subtitle_lines": [
+        {
+          "speaker": "shenyan_os",
+          "text": "（连虫鱼都往泥里躲……）",
+          "emotion": "内心低语"
+        },
+        {
+          "speaker": "shenyan_os",
+          "text": "（青崖的地气，又往下沉了半寸。）",
+          "emotion": "冷静判断"
+        }
+      ]
+    },
+    {
+      "shot_id": "S04",
+      "act": "第一幕·秋雨异象",
+      "title_zh": "顾小舟冒雨急报灰水",
+      "duration_sec": 5.0,
+      "characters": [
+        "shenyan",
+        "guxiaozhou"
+      ],
+      "seed": 202604,
+      "camera_movement": "Over-the-shoulder vertical two-shot shifting focus onto anxious Gu Xiaozhou panting white mist in rain",
+      "keyframe_prompt_en": "Keep the exact faces, hairstyles, and clothing of both young men from the reference images. Vertical 9:16 cinematic two-shot by a damp clay courtyard wall in fine rain, foreground edge showing calm Shen Yan in crow-blue linen robe holding oiled-paper umbrella, midground facing him is 16-year-old Gu Xiaozhou in blackened bamboo conical rain hat and patched brown tunic leaning against the wet wall carrying empty bamboo pole, small round tanned face pale with fright, freckles on nose, panting visible white breath mist in cold rain",
+      "motion_prompt_en": "Gu Xiaozhou pants heavily exhaling white mist into the cold rain, hastily wipes rain streaks off his small round face with a muddy sleeve as he speaks urgently with wide frightened eyes, rain pours in thin streams off his bamboo hat brim, Shen Yan holds the umbrella completely steady listening with calm stillness",
+      "narration_zh": "",
+      "dialogue_zh": "顾小舟：“沈小哥！三号井冒灰水了！王老六俩人拉上来手腕全是阴霜，昏死过去了！”",
+      "sfx_cue": "急促踩泥声、喘息、雨打竹笠",
+      "voiceover": [
+        {
+          "speaker": "guxiaozhou",
+          "text": "沈小哥！三号井冒灰水了！王老六俩人拉上来手腕全是阴霜，昏死过去了！",
+          "emotion": "喘息惊急"
+        }
+      ],
+      "wardrobe_state_zh": "沈砚（行山鸦青直裰持伞）+ 顾小舟（黑边竹笠、补丁褐短褐、破草鞋）",
+      "active_tools_props": [
+        "桐油纸伞",
+        "空青竹扁担",
+        "编织旧竹笠"
+      ],
+      "ref_chain": [
+        "turnaround_shenyan.png",
+        "turnaround_guxiaozhou.png",
+        "props_surveyor_tools.png"
+      ],
+      "speech_mode": "on_screen_lipsync",
+      "speaking_character": "guxiaozhou",
+      "expression_acting_zh": "顾小舟惊慌喘息张口急报（音频驱动唇语同步：急促开合、呼出白气、浓眉紧皱、瞳孔微扩、焦急抹雨）；沈砚闭口倾听神色纹丝不动",
+      "expression_acting_en": "Gu Xiaozhou speaks urgently directly in frame with natural Mandarin lip-sync tightly matched to his breathless anxious voice, mouth opening expressively on every urgent syllable while exhaling cold white breath mist, thick brows knitted in panic, wide frightened eyes, wiping rain off face; Shen Yan listens silently with lips closed and calm composed gaze",
+      "subtitle_lines": [
+        {
+          "speaker": "guxiaozhou",
+          "text": "顾小舟：沈小哥！三号井冒灰水了！",
+          "emotion": "惊急喊出"
+        },
+        {
+          "speaker": "guxiaozhou",
+          "text": "王老六俩人拉上来，",
+          "emotion": "喘息急报"
+        },
+        {
+          "speaker": "guxiaozhou",
+          "text": "手腕全是阴霜，昏死过去了！",
+          "emotion": "惊恐尾音"
+        }
+      ]
+    },
+    {
+      "shot_id": "S05",
+      "act": "第一幕·秋雨异象",
+      "title_zh": "暗屋炭盆与卧病师父",
+      "duration_sec": 5.0,
+      "characters": [
+        "zhoubowen",
+        "shenyan"
+      ],
+      "seed": 202605,
+      "camera_movement": "Slow atmospheric dolly inside dim room lit by glowing crimson charcoal brazier",
+      "keyframe_prompt_en": "Shen Yan wears his dry indoor pale ash-gray inner tunic and loose faded slate-indigo house robe without any bamboo backpack or umbrella. Keep the exact faces, hairstyles, and clothing of both characters from the reference images. Vertical 9:16 chiaroscuro interior of a humble ancient Chinese clay house, warm dark orange glow from a red clay charcoal brazier on floor casting dramatic shadows on walls covered with yellowed mountain maps, frail 64-year-old Zhou Bowen with gaunt rectangular face, high cheekbones, and gray-white goatee sitting stooped on bedside pulling gray-brown wool blanket over stiff left knee, beside an old wooden table Shen Yan calmly packs brass gas-test lamp, copper compass, and silver needles into his green-bamboo surveyor box",
+      "motion_prompt_en": "Orange charcoal embers softly pulse with a tiny spark popping upward, Zhou Bowen lifts his deeply shadowed eyelids half-way gazing calmly at Shen Yan's back while pulling the wool blanket tighter, Shen Yan's slender fingers methodically trim the brass lamp wick and wipe moisture from the old copper compass needle, steady quiet atmosphere",
+      "narration_zh": "",
+      "dialogue_zh": "周伯温：“只探水位井壁，灯焰泛紫立刻拉绳。井废便废了，别拿命替陈鹤年填窟窿。”",
+      "sfx_cue": "炭火噼啪、压抑低咳、铜器轻碰",
+      "voiceover": [
+        {
+          "speaker": "zhoubowen",
+          "text": "只探水位井壁，灯焰泛紫立刻拉绳。井废便废了，别拿命替陈鹤年填窟窿。",
+          "emotion": "苍老叮嘱"
+        }
+      ],
+      "wardrobe_state_zh": "沈砚（室内解箱素衣，未背箱）+ 周伯温（藏青旧夹袄、膝覆灰褐羊毛毡）",
+      "active_tools_props": [
+        "开箱青竹勘舆箱",
+        "黄铜试气灯",
+        "包铜旧罗盘",
+        "阳盐白银验浊针",
+        "红泥炭盆"
+      ],
+      "ref_chain": [
+        "turnaround_shenyan_indoor.png",
+        "turnaround_zhoubowen.png",
+        "props_surveyor_tools.png"
+      ],
+      "speech_mode": "on_screen_lipsync",
+      "speaking_character": "zhoubowen",
+      "expression_acting_zh": "周伯温病容苍老缓慢开口叮嘱（音频驱动唇语同步：薄干双唇低缓开合、下颌微动、半垂眼皮透出深邃关切、轻扯羊毡）；沈砚侧身闭口整理工具",
+      "expression_acting_en": "Elderly Zhou Bowen speaks slowly and hoarsely with natural Mandarin lip-sync precisely aligned to his low frail voice, dry pale lips and weathered jaw articulating steadily with subtle breath pauses, half-lidded shadowed eyes gleaming with quiet stern concern as he tugs his wool blanket; Shen Yan remains silently focused with lips closed",
+      "subtitle_lines": [
+        {
+          "speaker": "zhoubowen",
+          "text": "周伯温：只探水位井壁，",
+          "emotion": "苍老叮嘱"
+        },
+        {
+          "speaker": "zhoubowen",
+          "text": "灯焰泛紫立刻拉绳。",
+          "emotion": "沉声告诫"
+        },
+        {
+          "speaker": "zhoubowen",
+          "text": "井废便废了，",
+          "emotion": "沙哑一顿"
+        },
+        {
+          "speaker": "zhoubowen",
+          "text": "别拿命替陈鹤年填窟窿。",
+          "emotion": "凝重叮咛"
+        }
+      ]
+    },
+    {
+      "shot_id": "S06",
+      "act": "第二幕·荒坡井棚",
+      "title_zh": "破棚蓑衣与霜斑昏工",
+      "duration_sec": 5.0,
+      "characters": [],
+      "seed": 202606,
+      "camera_movement": "Slow tracking shot through dense rain across muddy slope toward dark oilcloth well-shed and unconscious workers",
+      "keyframe_prompt_en": "Vertical 9:16 wide atmospheric shot of a bleak rain-drenched wild grass hillside, four blackened thick cedar pillars holding up a sagging oiled-cloth well shed with four murky streams of rainwater pouring off its corners, a dozen pale scared well workers in wet straw raincoats huddled nervously yards away, in the dim shed corner two unconscious workers lie on damp straw mats under coarse hemp blankets with eerie frost-like pale gray mottled veins creeping across their exposed wrists, thin eerie gray mist curling low across the dark well stone rim",
+      "motion_prompt_en": "Heavy autumn rain drums onto the taut oiled-cloth roof sending continuous murky streams off all four corners, frightened workers in straw raincoats shift nervously under cold wind, thin ghostly gray mist creeps like a silent serpent over the mossy well rim wilting wild grass tips, slow cinematic approach",
+      "narration_zh": "县西荒坡三号井，灰雾贴地而行，草叶尽卷，十余名井工无一敢近前。",
+      "dialogue_zh": "",
+      "sfx_cue": "密集雨打油布噗噗声、阴风低呜",
+      "voiceover": [
+        {
+          "speaker": "narrator",
+          "text": "县西荒坡三号井，灰雾贴地而行，草叶尽卷，十余名井工无一敢近前。",
+          "emotion": "阴沉压抑"
+        }
+      ],
+      "wardrobe_state_zh": "荒坡群像环境镜（蓑衣井工、草席灰斑昏工）",
+      "active_tools_props": [
+        "破油布井棚",
+        "草席麻被",
+        "青石井圈灰雾"
+      ],
+      "ref_chain": [],
+      "speech_mode": "narration",
+      "speaking_character": "",
+      "expression_acting_zh": "荒坡井棚环境群像，蓑衣井工瑟缩不敢近前，无开口对白",
+      "expression_acting_en": "atmospheric rain-soaked hillside wide shot, uneasy workers shivering silently in straw raincoats, no dialogue",
+      "subtitle_lines": [
+        {
+          "speaker": "narrator",
+          "text": "县西荒坡三号井，",
+          "emotion": "阴沉铺陈"
+        },
+        {
+          "speaker": "narrator",
+          "text": "灰雾贴地而行，草叶尽卷，",
+          "emotion": "诡异压抑"
+        },
+        {
+          "speaker": "narrator",
+          "text": "十余名井工无一敢近前。",
+          "emotion": "凝滞收束"
+        }
+      ]
+    },
+    {
+      "shot_id": "S07",
+      "act": "第二幕·荒坡井棚",
+      "title_zh": "陈鹤年假笑与核桃顿拍",
+      "duration_sec": 5.0,
+      "characters": [
+        "chenhenian"
+      ],
+      "seed": 202607,
+      "camera_movement": "Medium shot zooming subtly to close-up of Chen Henian's false-smiling broad face and rolling black iron walnuts",
+      "keyframe_prompt_en": "Keep the exact face, hairstyle, beard, dark silk robe, fur-trimmed vest, and black iron walnuts of the middle-aged man from the reference image. Vertical 9:16 medium portrait under dim rainy well-shed overhang, 52-year-old Chen Henian with broad rounded square fair rosy face, fleshy cheeks, sly narrowed eyes crinkling in a smooth ingratiating smile, three black-and-silver chin beard strands, left hand raised subtly at waist rolling two glossy black patina iron walnuts, gloomy rainy hillside workers blurred behind him",
+      "motion_prompt_en": "Chen Henian smiles warmly with crinkling narrow eyes while speaking smoothly, his left fingers smoothly roll the two glossy black iron walnuts then abruptly hesitate for a half-beat with a sharp quiet click as his smiling eyes turn faintly calculating, fine rain streaks fall behind the shed pillars",
+      "narration_zh": "",
+      "dialogue_zh": "陈鹤年：“沈小先生，三号井脉绝翻了点臭水，签个封井勘单填死便罢，省得周老哥操心。”",
+      "sfx_cue": "黑铁核桃咔嗒声忽顿半拍",
+      "voiceover": [
+        {
+          "speaker": "chenhenian",
+          "text": "沈小先生，三号井脉绝翻了点臭水，签个封井勘单填死便罢，省得周老哥操心。",
+          "emotion": "假笑试探"
+        }
+      ],
+      "wardrobe_state_zh": "陈鹤年：黑绸软帽 + 玄色暗纹绸袍 + 鼠灰皮边马甲",
+      "active_tools_props": [
+        "两枚包浆黑铁核桃"
+      ],
+      "ref_chain": [
+        "char_chenhenian.png",
+        "turnaround_chenhenian.png",
+        "props_surveyor_tools.png"
+      ],
+      "speech_mode": "on_screen_lipsync",
+      "speaking_character": "chenhenian",
+      "expression_acting_zh": "陈鹤年圆滑假笑绵里藏针开口（音频驱动唇语同步：嘴角噙假笑自然吐字、笑眼微眯鱼尾纹挤起、话尾核桃骤顿半拍时眼神闪过一丝算计冷意）",
+      "expression_acting_en": "Chen Henian speaks smoothly with a sly ingratiating half-smile and exact Mandarin lip-sync synchronized to his oily unhurried voice, fleshy cheeks lifting as narrow eyes crinkle with false warmth, three beard strands shifting naturally with jaw motion, a brief cold calculating glint flickering in his eyes right as his black iron walnuts pause mid-roll",
+      "subtitle_lines": [
+        {
+          "speaker": "chenhenian",
+          "text": "陈鹤年：沈小先生，",
+          "emotion": "假意热络"
+        },
+        {
+          "speaker": "chenhenian",
+          "text": "三号井脉绝翻了点臭水，",
+          "emotion": "轻描淡写"
+        },
+        {
+          "speaker": "chenhenian",
+          "text": "签个封井勘单填死便罢，",
+          "emotion": "暗藏试探"
+        },
+        {
+          "speaker": "chenhenian",
+          "text": "省得周老哥操心。",
+          "emotion": "绵里藏针"
+        }
+      ]
+    },
+    {
+      "shot_id": "S08",
+      "act": "第二幕·荒坡井棚",
+      "title_zh": "靴齿银星·洞悉隐情",
+      "duration_sec": 5.0,
+      "characters": [
+        "shenyan",
+        "chenhenian"
+      ],
+      "seed": 202608,
+      "camera_movement": "Sharp visual insert montage feel: low-angle macro detail of Chen Henian's wet black boot sole speckled with silver-glinting black mica dust reflected in Shen Yan's cold eyes",
+      "keyframe_prompt_en": "Keep the exact face of Shen Yan and the dark silk robe hem of Chen Henian from the reference images. Vertical 9:16 dramatic split-depth cinematic frame inside the rainy shed: upper background out-of-focus shows Shen Yan lowering his narrow dark observant eyes calmly while shaking water off his umbrella, razor-sharp lower foreground close-up focuses on Chen Henian's expensive black thick-soled cloth boot planted in gray ash, where tiny wet pitch-black rock dust grains sparkling with faint silver mica flecks cling distinctly inside the tread grooves",
+      "motion_prompt_en": "Camera slowly rack-focuses from Shen Yan's calm lowered dark gaze down to the wet black boot sole in gray ash where tiny dark mica dust particles catch cold overcast light and glint faintly, water droplets drip beside the boot, crisp cinematic stillness conveying sudden silent realization",
+      "narration_zh": "",
+      "dialogue_zh": "沈砚：“黑云母片岩粉，只埋在井下三十丈。陈鹤年，早有人下过井。”",
+      "sfx_cue": "心跳低沉一拍、雨滴轻落",
+      "voiceover": [
+        {
+          "speaker": "shenyan",
+          "text": "黑云母片岩粉，只埋在井下三十丈。陈鹤年，早有人下过井。",
+          "emotion": "内心冷断"
+        }
+      ],
+      "wardrobe_state_zh": "沈砚（行山鸦青直裰收伞）+ 陈鹤年（玄色绸袍厚底皂靴）",
+      "active_tools_props": [
+        "桐油纸伞",
+        "厚底黑皂靴(靴齿沾银星黑云母岩粉)"
+      ],
+      "ref_chain": [
+        "turnaround_shenyan.png",
+        "turnaround_chenhenian.png",
+        "props_surveyor_tools.png"
+      ],
+      "speech_mode": "inner_monologue",
+      "speaking_character": "shenyan",
+      "expression_acting_zh": "沈砚闭口不言（内心冷断 OS），垂眸扫过靴齿银星黑云母岩粉，眼底掠过一丝极冷的洞悉锋芒，绝不张嘴",
+      "expression_acting_en": "Shen Yan keeps lips strictly closed and completely silent in inner thought without opening his mouth, his narrow dark eyes lowering calmly toward Chen Henian's boot sole with a razor-sharp quiet flash of silent realization",
+      "subtitle_lines": [
+        {
+          "speaker": "shenyan_os",
+          "text": "（黑云母片岩粉，只埋在井下三十丈。）",
+          "emotion": "冷锐推演"
+        },
+        {
+          "speaker": "shenyan_os",
+          "text": "（陈鹤年，早有人下过井。）",
+          "emotion": "静默识破"
+        }
+      ]
+    },
+    {
+      "shot_id": "S09",
+      "act": "第二幕·荒坡井棚",
+      "title_zh": "试气铜灯·垂篮入渊",
+      "duration_sec": 5.0,
+      "characters": [
+        "shenyan"
+      ],
+      "seed": 202609,
+      "camera_movement": "High-angle top-down shot descending smoothly into dark vertical well shaft as Shen Yan lowers himself in wicker basket",
+      "keyframe_prompt_en": "Shen Yan has removed his outer crow-blue robe and wears ONLY his well-descent fitted slate-gray short work tunic (duanda) with rolled sleeves, iron pry bar and brass gas-test lamp at waist, and green-bamboo surveyor box strapped tight on back. Keep the exact face, hairstyle, and gray inner short tunic of Shen Yan from the reference image. Vertical 9:16 dramatic high-angle shot looking down into a six-foot-wide ancient mossy stone well shaft, Shen Yan stripped of his outer coat into fitted dark gray work clothes with green-bamboo surveyor box strapped tight, standing steady inside a coarse wicker basket suspended by thick rain-soaked hemp rope, holding up a glowing brass gas-test lamp whose warm orange flame carries a faint pale cyan halo around its tip, thick wooden winch frame above",
+      "motion_prompt_en": "Heavy wet hemp rope tightens and drips muddy droplets as the wicker basket descends smoothly into the dark abyss of the stone well, the brass lamp flame elongates with a cool pale-cyan aura in the damp updraft, Shen Yan grips the rope with complete composure as rain falls past him into darkness",
+      "narration_zh": "",
+      "dialogue_zh": "沈砚：“灯焰泛青未紫，无绝命毒瘴。小舟，三长拉上，两短停稳，半柱香无动静径去报官。”",
+      "sfx_cue": "柏木绞盘吱呀声、井壁空洞雨滴回响",
+      "voiceover": [
+        {
+          "speaker": "shenyan",
+          "text": "灯焰泛青未紫，无绝命毒瘴。小舟，三长拉上，两短停稳，半柱香无动静径去报官。",
+          "emotion": "沉稳利落"
+        }
+      ],
+      "wardrobe_state_zh": "沈砚换装：脱下鸦青外袍，只穿【井下贴身灰布短打】+ 紧扎袖口 + 背青竹勘舆箱",
+      "active_tools_props": [
+        "黄铜试气灯(橘黄泛淡青晕)",
+        "柏木绞盘",
+        "湿粗麻绳",
+        "荆条吊篮"
+      ],
+      "ref_chain": [
+        "char_shenyan.png",
+        "turnaround_shenyan_well.png",
+        "props_surveyor_tools.png"
+      ],
+      "speech_mode": "on_screen_lipsync",
+      "speaking_character": "shenyan",
+      "expression_acting_zh": "沈砚脱袍短打冷静开口交代暗号（音频驱动唇语同步：薄唇克制利落吐字、下颌幅度精炼沉稳、眼神稳健抬望井口，毫无慌乱）",
+      "expression_acting_en": "Shen Yan speaks calmly and crisply while standing steady in the descending wicker basket, exact restrained Mandarin lip-sync matched cleanly to his cool composed voice, thin lips articulating clearly without exaggeration, dark phoenix eyes steady and resolute under warm orange-cyan brass lantern light",
+      "subtitle_lines": [
+        {
+          "speaker": "shenyan",
+          "text": "沈砚：灯焰泛青未紫，无绝命毒瘴。",
+          "emotion": "沉稳报况"
+        },
+        {
+          "speaker": "shenyan",
+          "text": "小舟，三长拉上，两短停稳，",
+          "emotion": "利落交代"
+        },
+        {
+          "speaker": "shenyan",
+          "text": "半柱香无动静，径去报官。",
+          "emotion": "冷定留后手"
+        }
+      ]
+    },
+    {
+      "shot_id": "S10",
+      "act": "第三幕·井底惊变",
+      "title_zh": "盲眼岩螈与枯焦灵苔",
+      "duration_sec": 5.0,
+      "characters": [],
+      "seed": 202610,
+      "camera_movement": "Eerie macro vertical tilt along wet dark well cliff face illuminated by swaying brass lantern glow",
+      "keyframe_prompt_en": "Vertical 9:16 subterranean ecological close-up twenty zhang deep inside an ancient hand-chiselled dark blue-gray stone well shaft, warm flickering orange-cyan lantern light grazing wet chiseled stone, patches of shriveled pitch-brown scorched dead spirit-moss crumbling on rock, and three thumb-sized translucent pale blind rock newts desperately clinging high inside a dry upper rock fissure far above the unseen dark water, tiny translucent ribs visible, eerie cold condensation mist",
+      "motion_prompt_en": "Swaying warm lantern light glides down the rough wet stone wall, the three translucent blind rock newts cling frantically inside the dry upper crack with their tiny translucent ribcages trembling rapidly in instinctual terror, fine cold water droplets trickle slowly past withered black moss",
+      "narration_zh": "井下二十余丈，聚灵苔尽数焦卷，盲眼岩螈死攀干缝。生灵避害，比修士的嘴诚实得多。",
+      "dialogue_zh": "",
+      "sfx_cue": "空洞滴水回音、细微岩石渗水",
+      "voiceover": [
+        {
+          "speaker": "narrator",
+          "text": "井下二十余丈，聚灵苔尽数焦卷，盲眼岩螈死攀干缝。生灵避害，比修士的嘴诚实得多。",
+          "emotion": "幽冷寂静"
+        }
+      ],
+      "wardrobe_state_zh": "井壁纯生态空镜（枯焦聚灵苔与半透明盲眼岩螈）",
+      "active_tools_props": [
+        "摇曳黄铜试气灯侧光",
+        "盲眼岩螈",
+        "黑褐焦卷聚灵苔"
+      ],
+      "ref_chain": [
+        "props_surveyor_tools.png"
+      ],
+      "speech_mode": "narration",
+      "speaking_character": "",
+      "expression_acting_zh": "井壁纯生态特写，盲眼岩螈细肋急颤，无开口人物",
+      "expression_acting_en": "subterranean ecological close-up, trembling blind rock newts clinging to dry fissure, no human speaking",
+      "subtitle_lines": [
+        {
+          "speaker": "narrator",
+          "text": "井下二十余丈，聚灵苔尽数焦卷，",
+          "emotion": "幽冷寂静"
+        },
+        {
+          "speaker": "narrator",
+          "text": "盲眼岩螈死攀干缝。",
+          "emotion": "细微紧绷"
+        },
+        {
+          "speaker": "narrator",
+          "text": "生灵避害，比修士的嘴诚实得多。",
+          "emotion": "冷峻讽意"
+        }
+      ]
+    },
+    {
+      "shot_id": "S11",
+      "act": "第三幕·井底惊变",
+      "title_zh": "油黑灰水与银针墨染",
+      "duration_sec": 5.0,
+      "characters": [
+        "shenyan"
+      ],
+      "seed": 202611,
+      "camera_movement": "Low-angle close-up on narrow wet stone ledge at well bottom as Shen Yan dips silver needle into eerie gray-foam water",
+      "keyframe_prompt_en": "Shen Yan has removed his outer crow-blue robe and wears ONLY his well-descent fitted slate-gray short work tunic (duanda) with rolled sleeves, iron pry bar and brass gas-test lamp at waist, and green-bamboo surveyor box strapped tight on back. Keep the exact face, hairstyle, fitted gray work clothes, and pale gray thumb-webbing scar of Shen Yan from the reference image. Vertical 9:16 atmospheric low-angle shot at the cavernous 38-zhang bottom of an underground stone well, dark mirror-black water coated with eerie floating pale gray foam, Shen Yan crouching poised on a narrow wet stone ledge holding his brass lantern beside him, lifting a slender bright silver testing needle out of the gray water whose submerged lower half has turned pitch-black ink with dull cyan-gray tarnish, cold white breath misting in lantern light",
+      "motion_prompt_en": "A stray drop from the ceiling falls silently into the thick oil-like gray-foamed water with only a heavy sluggish ripple, Shen Yan lifts the silver needle near the swaying brass lamp observing the ink-blackened tip with calm narrow eyes, pale white breath drifts slowly from his lips in the freezing cavern air",
+      "narration_zh": "三十八丈井底，灰水如稠油无声。阳盐银针入水三息发墨——这是地脉死气反涌。",
+      "dialogue_zh": "",
+      "sfx_cue": "水滴闷响、寒气低啸",
+      "voiceover": [
+        {
+          "speaker": "narrator",
+          "text": "三十八丈井底，灰水如稠油无声。阳盐银针入水三息发墨——这是地脉死气反涌。",
+          "emotion": "冷峻揭秘"
+        }
+      ],
+      "wardrobe_state_zh": "沈砚：井下灰布短打（挽袖微湿）蹲立窄石台",
+      "active_tools_props": [
+        "阳盐白银验浊针(入水三息乌黑如墨)",
+        "黄铜试气灯",
+        "灰沫死水"
+      ],
+      "ref_chain": [
+        "char_shenyan.png",
+        "turnaround_shenyan_well.png",
+        "props_surveyor_tools.png"
+      ],
+      "speech_mode": "narration",
+      "speaking_character": "",
+      "expression_acting_zh": "沈砚闭口蹲踞窄石台，凝视墨黑银针，呼吸喷出冷白雾，眉峰微收极克制",
+      "expression_acting_en": "Shen Yan keeps lips closed silently without speaking, cool restrained focus as his narrow dark eyes inspect the ink-blackened silver needle tip, subtle pale breath mist drifting in cold subterranean air",
+      "subtitle_lines": [
+        {
+          "speaker": "narrator",
+          "text": "三十八丈井底，灰水如稠油无声。",
+          "emotion": "阴寒压迫"
+        },
+        {
+          "speaker": "narrator",
+          "text": "阳盐银针入水三息发墨——",
+          "emotion": "冷峻揭秘"
+        },
+        {
+          "speaker": "narrator",
+          "text": "这是地脉死气反涌。",
+          "emotion": "低沉落槌"
+        }
+      ]
+    },
+    {
+      "shot_id": "S12",
+      "act": "第三幕·井底惊变",
+      "title_zh": "照微初启·青气倒吸",
+      "duration_sec": 5.0,
+      "characters": [
+        "shenyan"
+      ],
+      "seed": 202612,
+      "camera_movement": "Dramatic transition from extreme close-up of Shen Yan's opening dark eyes (with thin blood trickle) into supernatural ink-and-cyan qi-flow vision",
+      "keyframe_prompt_en": "Shen Yan has removed his outer crow-blue robe and wears ONLY his well-descent fitted slate-gray short work tunic (duanda) with rolled sleeves, iron pry bar and brass gas-test lamp at waist, and green-bamboo surveyor box strapped tight on back. Keep the exact narrow lean face, cool dark phoenix eyes, and ebony-pinned wet black hair of Shen Yan from the reference image. Vertical 9:16 breathtaking supernatural xianxia visual shot in the pitch-dark underground well cavern: foreground side-profile close-up of Shen Yan opening his obsidian eyes infused with faint frost-like spiritual glow and a tiny thin drop of crimson blood at the outer corner of his eye; background cavern walls transformed into high-contrast dark ink vision where delicate luminous pale-cyan silk threads of spiritual qi seeping from rock cracks are violently sucked downward and pulled unnaturally into a hidden southwest underwater fissure, while thick pitch-black ink-like turbid miasma billows upward out of the crack into gray foam",
+      "motion_prompt_en": "Color drains into dark ink-wash contrast as glowing pale-cyan threads of mountain spirit qi stream out of the stone walls and get violently siphoned backward into the dark southwest underwater crack like water sucked down a vortex, thick pitch-black turbid smoke simultaneously erupts upward out of the crevice, a delicate thin trickle of red blood appears at the corner of Shen Yan's focused dark eye",
+      "narration_zh": "虎口旧疤微凉，照微初启。青崖残存灵气，竟正顺着西南水下暗隙被人硬生生倒吸抽空！",
+      "dialogue_zh": "",
+      "sfx_cue": "灵气低鸣抽吸声、耳鸣微震",
+      "voiceover": [
+        {
+          "speaker": "narrator",
+          "text": "虎口旧疤微凉，照微初启。青崖残存灵气，竟正顺着西南水下暗隙被人硬生生倒吸抽空！",
+          "emotion": "震撼紧迫"
+        }
+      ],
+      "wardrobe_state_zh": "沈砚：井下灰布短打（眼角渗出一丝细血痕）",
+      "active_tools_props": [
+        "虎口淡灰旧疤",
+        "照微淡青清气丝线与漆黑浊烟"
+      ],
+      "ref_chain": [
+        "char_shenyan.png",
+        "turnaround_shenyan_well.png"
+      ],
+      "speech_mode": "narration",
+      "speaking_character": "",
+      "expression_acting_zh": "沈砚闭口启照微，漆黑瞳孔骤然凝霜微亮，外眼角渗出一丝细红血痕，面色苍白冷定",
+      "expression_acting_en": "Shen Yan keeps lips firmly pressed closed in silent concentration without talking, his dark phoenix eyes widening slightly with subtle cold spiritual sheen as a thin crimson drop forms at the outer corner of his eye",
+      "subtitle_lines": [
+        {
+          "speaker": "narrator",
+          "text": "虎口旧疤微凉，照微初启。",
+          "emotion": "玄异骤起"
+        },
+        {
+          "speaker": "narrator",
+          "text": "青崖残存灵气，竟顺着西南暗隙，",
+          "emotion": "紧迫震撼"
+        },
+        {
+          "speaker": "narrator",
+          "text": "被人硬生生倒吸抽空！",
+          "emotion": "重音惊变"
+        }
+      ]
+    },
+    {
+      "shot_id": "S13",
+      "act": "第三幕·井底惊变",
+      "title_zh": "冰水探缝·撬出玄铁楔",
+      "duration_sec": 5.0,
+      "characters": [
+        "shenyan"
+      ],
+      "seed": 202613,
+      "camera_movement": "Dynamic close-up rising from icy black water as Shen Yan pulls out the mud-caked rune-carved black iron wedge",
+      "keyframe_prompt_en": "Shen Yan has removed his outer crow-blue robe and wears ONLY his well-descent fitted slate-gray short work tunic (duanda) with rolled sleeves, iron pry bar and brass gas-test lamp at waist, and green-bamboo surveyor box strapped tight on back. Keep the exact face, wet dark hair, gray work clothes, and pale gray thumb-webbing scar of Shen Yan from the reference image. Vertical 9:16 tense close-up beside the razor-smooth artificially chiseled underwater rock fissure at the cavern edge, Shen Yan braced with his left hand gripping wet cliff rock while his drenched right hand emerges from freezing gray-foamed water clutching a four-inch-long heavy four-sided pitch-black iron wedge (xuantie wedge), thumb wiping thick mud off its surface under brass lantern glow to reveal ancient intricate recessed spiritual rune grooves and shiny freshly fractured jagged metal edges at its broken base",
+      "motion_prompt_en": "Cold muddy water cascades off Shen Yan's pale wet fingers as he pulls the heavy black four-sided iron wedge clear of the smooth man-made fissure, his thumb wipes thick dark mud away revealing ancient rune channels gleaming faintly under the swaying warm brass lantern, subtle breath mist rises as his narrow eyes lock sharply onto the fresh metallic fracture",
+      "narration_zh": "法器削平的人工暗隙里，他撬出半枚带古符纹的玄铁楔，断口发亮，崩裂不过十日。",
+      "dialogue_zh": "",
+      "sfx_cue": "水下铁钎轻脆咔嚓、哗啦出水声",
+      "voiceover": [
+        {
+          "speaker": "narrator",
+          "text": "法器削平的人工暗隙里，他撬出半枚带古符纹的玄铁楔，断口发亮，崩裂不过十日。",
+          "emotion": "冷锐克制"
+        }
+      ],
+      "wardrobe_state_zh": "沈砚：井下灰布短打（右臂挽袖浸湿沾黑泥）",
+      "active_tools_props": [
+        "一尺乌黑短铁钎",
+        "半截四棱古符玄铁楔(新断发亮铁碴)",
+        "黄铜试气灯"
+      ],
+      "ref_chain": [
+        "char_shenyan.png",
+        "turnaround_shenyan_well.png",
+        "props_plot_artifacts.png"
+      ],
+      "speech_mode": "narration",
+      "speaking_character": "",
+      "expression_acting_zh": "沈砚闭口紧咬牙关，手出冰水拭去黑泥，目光骤然锁死玄铁楔发亮断口，神态冷锐",
+      "expression_acting_en": "Shen Yan keeps lips closed with taut silent jaw, dripping wet fingers wiping mud off the black iron wedge as his cold sharp eyes lock intently onto the shiny fresh metal fracture",
+      "subtitle_lines": [
+        {
+          "speaker": "narrator",
+          "text": "法器削平的人工暗隙里，",
+          "emotion": "悬念揭开"
+        },
+        {
+          "speaker": "narrator",
+          "text": "他撬出半枚带古符纹的玄铁楔，",
+          "emotion": "冷锐特写"
+        },
+        {
+          "speaker": "narrator",
+          "text": "断口发亮，崩裂不过十日。",
+          "emotion": "铁证如山"
+        }
+      ]
+    },
+    {
+      "shot_id": "S14",
+      "act": "第三幕·井底惊变",
+      "title_zh": "冷静藏楔·仰望井天",
+      "duration_sec": 5.0,
+      "characters": [
+        "shenyan"
+      ],
+      "seed": 202614,
+      "camera_movement": "Low-angle upward shot past Shen Yan wrapping the iron wedge into oiled paper toward the tiny pale coin of sky 38 zhang above",
+      "keyframe_prompt_en": "Shen Yan has removed his outer crow-blue robe and wears ONLY his well-descent fitted slate-gray short work tunic (duanda) with rolled sleeves, iron pry bar and brass gas-test lamp at waist, and green-bamboo surveyor box strapped tight on back. Keep the exact face, hairstyle, and gray work clothes of Shen Yan from the reference image. Vertical 9:16 dramatic low-angle composition looking upward past Shen Yan standing in the wicker basket at the bottom of the towering dark well shaft, Shen Yan decisively tucking an oiled-paper wrapped parcel securely inside his inner chest robe while his calm cold narrow dark eyes look straight up toward a tiny distant pale-gray circular opening of rainy sky far overhead at the top of the vertical frame",
+      "motion_prompt_en": "Shen Yan swiftly seals the oiled-paper packet tight inside his chest tunic and secures his sash with unhurried composure, then looks up toward the tiny pale rainy sky disc high above and firmly pulls three steady tugs on the thick wet hemp rope, water drips steadily past the lens",
+      "narration_zh": "",
+      "dialogue_zh": "沈砚：“绞盘在陈鹤年手里。此刻拎着铁楔上去对质，今夜便要横尸荒坡。”",
+      "sfx_cue": "油纸折叠窸窣、三声沉稳拉绳",
+      "voiceover": [
+        {
+          "speaker": "shenyan",
+          "text": "绞盘在陈鹤年手里。此刻拎着铁楔上去对质，今夜便要横尸荒坡。",
+          "emotion": "冷静决断"
+        }
+      ],
+      "wardrobe_state_zh": "沈砚：井下灰布短打（站立荆条吊篮，把油纸包藏入贴身内袋）",
+      "active_tools_props": [
+        "防潮油纸包(裹玄铁楔)",
+        "黑泥样竹筒",
+        "粗麻绳",
+        "荆条吊篮"
+      ],
+      "ref_chain": [
+        "char_shenyan.png",
+        "turnaround_shenyan_well.png",
+        "props_plot_artifacts.png"
+      ],
+      "speech_mode": "inner_monologue",
+      "speaking_character": "shenyan",
+      "expression_acting_zh": "沈砚闭口藏楔（内心决断 OS），干脆利落封好油纸包藏入内袋，仰望井口一线天光，唇线抿直如刃，绝不张嘴",
+      "expression_acting_en": "Shen Yan keeps thin lips firmly closed in silent cold resolve without opening his mouth, decisively tucking the oiled-paper parcel inside his tunic and tilting his lean chin upward toward the tiny sky disc with unyielding calm eyes",
+      "subtitle_lines": [
+        {
+          "speaker": "shenyan_os",
+          "text": "（绞盘在陈鹤年手里。）",
+          "emotion": "冷静盘算"
+        },
+        {
+          "speaker": "shenyan_os",
+          "text": "（此刻拎着铁楔上去对质，）",
+          "emotion": "锋利推演"
+        },
+        {
+          "speaker": "shenyan_os",
+          "text": "（今夜便要横尸荒坡。）",
+          "emotion": "果断藏锋"
+        }
+      ]
+    },
+    {
+      "shot_id": "S15",
+      "act": "第四幕·暗流与夜话",
+      "title_zh": "雨幕周旋·阴冷盯背",
+      "duration_sec": 5.0,
+      "characters": [
+        "chenhenian",
+        "shenyan"
+      ],
+      "seed": 202615,
+      "camera_movement": "Slow pull-back from Chen Henian's abruptly frozen cold face under dark shed to Shen Yan walking steadily away into tall wet reeds",
+      "keyframe_prompt_en": "Keep the exact faces, hairstyles, and clothing of both characters from the reference images. Vertical 9:16 cinematic depth shot on the rainy hillside: foreground dark silhouette and half-lit broad square face of Chen Henian standing alone beneath the sagging oilcloth shed, all fake smiling warmth completely vanished into a cold menacing glare, his two black iron walnuts frozen dead-still in his clenched left palm; far midground through heavy gray rain curtains and bent wet autumn reeds, Shen Yan in crow-blue robe walks calmly away holding his oiled-paper umbrella with straight composed back, glancing imperceptibly from the corner of his eye as he adjusts the umbrella rim",
+      "motion_prompt_en": "Heavy autumn rain slants across the hillside bending tall withered reeds, Chen Henian's false smile drops completely as his iron walnuts freeze silent in his clenched palm and his narrow eyes glare coldly through the rain, in the distance Shen Yan walks away with calm steady stride and subtly tilts his umbrella brim to catch one fleeting backward glance",
+      "narration_zh": "他推说老岩塌裂脱身。走出五十步回瞥，棚下笑面已尽数褪净，黑铁核桃死死停在掌心。",
+      "dialogue_zh": "",
+      "sfx_cue": "核桃骤停死寂、秋雨风声",
+      "voiceover": [
+        {
+          "speaker": "narrator",
+          "text": "他推说老岩塌裂脱身。走出五十步回瞥，棚下笑面已尽数褪净，黑铁核桃死死停在掌心。",
+          "emotion": "暗流涌动"
+        }
+      ],
+      "wardrobe_state_zh": "沈砚换回：重披【行山鸦青外袍】背青竹箱撑伞离去 + 陈鹤年（棚下阴冷凝视）",
+      "active_tools_props": [
+        "黑铁核桃(骤停掌心)",
+        "桐油纸伞",
+        "青竹勘舆箱(背面全貌)"
+      ],
+      "ref_chain": [
+        "turnaround_chenhenian.png",
+        "turnaround_shenyan.png",
+        "props_surveyor_tools.png"
+      ],
+      "speech_mode": "narration",
+      "speaking_character": "",
+      "expression_acting_zh": "陈鹤年棚下闭口褪尽假笑、眼露阴冷杀意，核桃骤停；远处沈砚背影笔直从容，轻偏伞沿微瞥",
+      "expression_acting_en": "Chen Henian keeps mouth tightly shut as all fake warmth vanishes into a cold sinister glare with iron walnuts frozen in his fist; in the rainy distance Shen Yan walks calmly away with a subtle composed glance under his umbrella",
+      "subtitle_lines": [
+        {
+          "speaker": "narrator",
+          "text": "他推说老岩塌裂脱身。",
+          "emotion": "冷静周旋"
+        },
+        {
+          "speaker": "narrator",
+          "text": "走出五十步回瞥，棚下笑面尽褪，",
+          "emotion": "暗流骤冷"
+        },
+        {
+          "speaker": "narrator",
+          "text": "黑铁核桃死死停在掌心。",
+          "emotion": "杀机隐伏"
+        }
+      ]
+    },
+    {
+      "shot_id": "S16",
+      "act": "第四幕·暗流与夜话",
+      "title_zh": "矮屋亮楔·老眼寒芒",
+      "duration_sec": 5.0,
+      "characters": [
+        "zhoubowen",
+        "shenyan"
+      ],
+      "seed": 202616,
+      "camera_movement": "Dramatic close-up push-in across the black iron wedge on wooden table to Zhou Bowen's suddenly wide sharp eyes and white-knuckled gnarled hand",
+      "keyframe_prompt_en": "Shen Yan wears his dry indoor pale ash-gray inner tunic and loose faded slate-indigo house robe without any bamboo backpack or umbrella. Keep the exact faces, hairstyles, and clothing of both characters from the reference images. Vertical 9:16 intense warm-dark interior shot lit solely by crimson-orange charcoal brazier glow, steam from a simmering black clay medicine pot condensing down the cold oiled-paper window, foreground low wooden table holding the cleaned four-sided rune-carved black iron wedge catching a sharp orange flicker; behind the table 64-year-old Zhou Bowen's gaunt rectangular face abruptly loses all frail drowsiness as his deep-set eyes snap wide open with piercing cold brilliance, his gnarled liver-spotted right hand pressing onto the wood with knuckles clenching stark white while Shen Yan stands silently beside him",
+      "motion_prompt_en": "An orange tongue of flame jumps in the charcoal brazier glinting sharply along the iron wedge's carved grooves, Zhou Bowen's drooping eyelids snap wide open with fierce cold light as his gnarled hand grips the wooden tabletop until knuckles turn pale white and his throat shifts in a bitter silent scoff, white herbal steam curls upward and trickles down cold window paper",
+      "narration_zh": "",
+      "dialogue_zh": "周伯温：“三十年了……我躲到青崖这种穷乡僻壤，他们的楔子，到底还是钉进了这里。”",
+      "sfx_cue": "玄铁落桌叮声、药罐咕嘟沸腾",
+      "voiceover": [
+        {
+          "speaker": "zhoubowen",
+          "text": "三十年了……我躲到青崖这种穷乡僻壤，他们的楔子，到底还是钉进了这里。",
+          "emotion": "森冷嘲弄"
+        }
+      ],
+      "wardrobe_state_zh": "沈砚换装：褪去湿衫换【室内解箱素衣】+ 周伯温（藏青旧夹袄、羊毛毡）",
+      "active_tools_props": [
+        "矮桌上的半截四棱玄铁楔",
+        "红泥炭盆",
+        "黑陶药罐(白汽凝窗)"
+      ],
+      "ref_chain": [
+        "turnaround_shenyan_indoor.png",
+        "turnaround_zhoubowen.png",
+        "props_plot_artifacts.png"
+      ],
+      "speech_mode": "on_screen_lipsync",
+      "speaking_character": "zhoubowen",
+      "expression_acting_zh": "周伯温骤然睁眼寒芒四射开口冷笑（音频驱动唇语同步：先沉缓吐出「三十年了」，喉结微动露出一丝彻骨冷嘲，瘦削唇颌咬字如刀，指节按桌泛白）",
+      "expression_acting_en": "Elderly Zhou Bowen snaps his deep-set eyes wide open with piercing cold brilliance and speaks with razor-sharp Mandarin lip-sync synced precisely to his bitter frosty voice, lean jaw and cracked lips articulating fiercely with a cold silent scoff between phrases, gnarled hand gripping the wood until knuckles turn stark white; Shen Yan stands silently beside him with lips closed",
+      "subtitle_lines": [
+        {
+          "speaker": "zhoubowen",
+          "text": "周伯温：三十年了……",
+          "emotion": "沧桑寒意"
+        },
+        {
+          "speaker": "zhoubowen",
+          "text": "我躲到青崖这种穷乡僻壤，",
+          "emotion": "森冷自嘲"
+        },
+        {
+          "speaker": "zhoubowen",
+          "text": "他们的楔子，到底还是钉进了这里。",
+          "emotion": "彻骨冷芒"
+        }
+      ]
+    },
+    {
+      "shot_id": "S17",
+      "act": "第四幕·暗流与夜话",
+      "title_zh": "三十文旧账·最后诀别",
+      "duration_sec": 5.0,
+      "characters": [
+        "zhoubowen",
+        "shenyan"
+      ],
+      "seed": 202617,
+      "camera_movement": "Gentle intimate medium shot as Shen Yan tucks the gray-brown wool blanket around Zhou Bowen's knees before stepping into rainy night",
+      "keyframe_prompt_en": "Shen Yan wears his dry indoor pale ash-gray inner tunic and loose faded slate-indigo house robe without any bamboo backpack or umbrella. Keep the exact faces, hairstyles, and clothing of both characters from the reference images. Vertical 9:16 poignant restrained indoor scene bathed in dim dying red charcoal light, elderly Zhou Bowen slumped quietly again in his dark navy padded jacket looking calm and tired while holding a chipped ceramic bowl of ginger tea, Shen Yan bending respectfully beside him with quiet unspoken unease in his narrow dark eyes, carefully tucking the gray-brown wool blanket snugly around his master's stiff knees before lifting his oiled-paper umbrella toward the dark rainy doorway",
+      "motion_prompt_en": "Shen Yan gently tucks the heavy wool blanket neatly around Zhou Bowen's frail knees and pauses a quiet second studying his master's thin lit profile with subtle hidden concern, Zhou Bowen nods faintly looking down at his tea bowl, Shen Yan rises quietly and steps toward the dark rain-lashed doorway",
+      "narration_zh": "",
+      "dialogue_zh": "周伯温：“趁城东李掌柜还没落门板，再抓三副药，把赊他的三十文结清。人活一世，最忌死前留着糊涂账。”",
+      "sfx_cue": "夜雨淅沥、炭块轻微坍塌",
+      "voiceover": [
+        {
+          "speaker": "zhoubowen",
+          "text": "趁城东李掌柜还没落门板，再抓三副药，把赊他的三十文结清。人活一世，最忌死前留着糊涂账。",
+          "emotion": "平淡诀别"
+        }
+      ],
+      "wardrobe_state_zh": "沈砚（室内解箱素衣替师父掖羊毡）+ 周伯温（藏青旧夹袄端粗瓷姜汤碗）",
+      "active_tools_props": [
+        "灰褐羊毛毡",
+        "豁口粗瓷姜汤碗",
+        "红泥炭盆",
+        "桐油纸伞(门边)"
+      ],
+      "ref_chain": [
+        "turnaround_shenyan_indoor.png",
+        "turnaround_zhoubowen.png",
+        "props_plot_artifacts.png"
+      ],
+      "speech_mode": "on_screen_lipsync",
+      "speaking_character": "zhoubowen",
+      "expression_acting_zh": "周伯温重归平淡疲惫柔声托付（音频驱动唇语同步：声音低缓从容、嘴唇微张自然平淡吐字、眼帘低垂看姜汤碗似早有决意）；沈砚闭口掖羊毡，眼底浮现克制而深沉的不安",
+      "expression_acting_en": "Elderly Zhou Bowen speaks gently and calmly with natural soft Mandarin lip-sync matched to his quiet resigned farewell tone, eyes lowered peacefully toward his ginger tea bowl, subtle calm nod; Shen Yan remains silently attentive with lips closed, tucking the wool blanket around his master's knees with quiet unspoken unease in his dark eyes",
+      "subtitle_lines": [
+        {
+          "speaker": "zhoubowen",
+          "text": "周伯温：趁城东李掌柜还没落门板，",
+          "emotion": "平淡交代"
+        },
+        {
+          "speaker": "zhoubowen",
+          "text": "再抓三副药，把赊他的三十文结清。",
+          "emotion": "从容安排"
+        },
+        {
+          "speaker": "zhoubowen",
+          "text": "人活一世，最忌死前留着糊涂账。",
+          "emotion": "平静诀别"
+        }
+      ]
+    },
+    {
+      "shot_id": "S18",
+      "act": "第五幕·无声坐化",
+      "title_zh": "焦纸夜风·急奔推门",
+      "duration_sec": 5.0,
+      "characters": [
+        "shenyan"
+      ],
+      "seed": 202618,
+      "camera_movement": "Urgent handheld-feel tracking shot following Shen Yan halting abruptly in dark rain-slick alley as burnt paper smoke drifts past",
+      "keyframe_prompt_en": "Keep the exact face, hairstyle, crow-blue robe, and oiled-paper umbrella of Shen Yan from the reference image. Vertical 9:16 moody nighttime rain scene in a narrow glossy-black flagstone alley reflecting faint swaying amber paper lanterns in the distance, Shen Yan clutching a paper-wrapped herb parcel tight to his chest stopping dead in his tracks mid-stride, raindrops splashing around his boots, his pale narrow face tensing sharply and dark phoenix eyes widening slightly as faint wisps of blue-gray burnt-paper smoke drift toward him from the darkened courtyard gate ahead",
+      "motion_prompt_en": "Rain splashes brightly off dark glistening flagstones as Shen Yan halts suddenly mid-step, cold night wind blows fine pale wisps of burnt mulberry-paper smoke across his umbrella brim, his dark eyes constrict in sharp alarm and he surges forward bursting toward the half-open courtyard gate",
+      "narration_zh": "归途夜风忽带清苦焦味——那是陈年桑皮纸与松烟墨烧尽后的余息。",
+      "dialogue_zh": "",
+      "sfx_cue": "急促踏水声骤停、湿冷夜风呜咽",
+      "voiceover": [
+        {
+          "speaker": "narrator",
+          "text": "归途夜风忽带清苦焦味——那是陈年桑皮纸与松烟墨烧尽后的余息。",
+          "emotion": "骤紧不安"
+        }
+      ],
+      "wardrobe_state_zh": "沈砚换回：披【鸦青外袍】不背竹箱，雨夜撑伞怀揣油纸药包",
+      "active_tools_props": [
+        "桐油纸伞",
+        "怀中油纸药包",
+        "雨夜昏黄纸灯笼倒影"
+      ],
+      "ref_chain": [
+        "char_shenyan.png",
+        "turnaround_shenyan.png",
+        "props_surveyor_tools.png"
+      ],
+      "speech_mode": "narration",
+      "speaking_character": "",
+      "expression_acting_zh": "沈砚闭口急停暗巷，闻到焦纸味瞬间双眸微缩、下颌骤紧，提步奔向院门",
+      "expression_acting_en": "Shen Yan keeps lips tightly closed without speaking, sudden alarm flashing across his pale lean face as his dark phoenix eyes constrict sharply upon scenting burnt paper smoke in the night rain",
+      "subtitle_lines": [
+        {
+          "speaker": "narrator",
+          "text": "归途夜风忽带清苦焦味——",
+          "emotion": "骤紧不安"
+        },
+        {
+          "speaker": "narrator",
+          "text": "那是陈年桑皮纸与松烟墨，",
+          "emotion": "悬心逼近"
+        },
+        {
+          "speaker": "narrator",
+          "text": "烧尽后的余息。",
+          "emotion": "沉重预感"
+        }
+      ]
+    },
+    {
+      "shot_id": "S19",
+      "act": "第五幕·无声坐化",
+      "title_zh": "藤椅坐化·无声三叩",
+      "duration_sec": 5.0,
+      "characters": [
+        "zhoubowen",
+        "shenyan"
+      ],
+      "seed": 202619,
+      "camera_movement": "Reverent slow wide-to-medium push inside silent dimly glowing room as Shen Yan kneels upright on cold blue bricks before his peaceful departed master",
+      "keyframe_prompt_en": "Keep the exact faces, hairstyles, and clothing of both characters from the reference images. Vertical 9:16 deeply solemn cinematic composition inside the quiet rain-soaked room: in dying dark red charcoal glow, elderly Zhou Bowen sits remarkably upright and peaceful in his old rattan chair, gnarled hands tucked neatly under his gray-brown wool blanket, eyes gently closed, all lifelong tension softened into quiet serene release; beside him the red clay brazier overflows with fluffy pitch-black paper ash; in the foreground on bare cold blue-gray bricks Shen Yan in muddy crow-blue robe kneels with back straight as a rain-drenched pine bowing his forehead silently to the floor, his closed dripping umbrella resting by the doorway leaving a dark wet stain",
+      "motion_prompt_en": "Rain whispers outside the dark window as a dry medicine pot ticks softly on dying embers, Zhou Bowen remains completely serene and still in the rattan chair, Shen Yan bows slowly and solemnly touching his forehead silently to the cold stone bricks then rises straight-backed with pale restrained composure while a cold draft enters the open doorway lifting wispy black paper ashes from the brazier like dark butterflies",
+      "narration_zh": "将熄炭光里，师父端坐藤椅，已然无声坐化。沈砚没有喊叫，只在冷砖上极为安静地磕了三个头。",
+      "dialogue_zh": "",
+      "sfx_cue": "门轴吱呀、干裂药罐微响、穿堂风吹起纸灰",
+      "voiceover": [
+        {
+          "speaker": "narrator",
+          "text": "将熄炭光里，师父端坐藤椅，已然无声坐化。沈砚没有喊叫，只在冷砖上极为安静地磕了三个头。",
+          "emotion": "哀而不伤"
+        }
+      ],
+      "wardrobe_state_zh": "沈砚（泥湿鸦青外袍跪冷砖三叩）+ 周伯温（藏青旧夹袄端坐旧藤椅无声坐化）",
+      "active_tools_props": [
+        "满盆黑纸灰的红泥炭盆",
+        "桌上玄铁楔",
+        "旧藤椅",
+        "门角滴水油纸伞"
+      ],
+      "ref_chain": [
+        "turnaround_shenyan.png",
+        "turnaround_zhoubowen.png",
+        "props_plot_artifacts.png"
+      ],
+      "speech_mode": "narration",
+      "speaking_character": "",
+      "expression_acting_zh": "周伯温安详闭目坐化；沈砚全程闭口无声，脊背笔直如青松，在冷砖上克制三叩首，哀而不伤",
+      "expression_acting_en": "Zhou Bowen sits completely serene and motionless with eyes peacefully closed; Shen Yan keeps lips pressed shut in profound silent grief without crying out, bowing solemnly to the cold stone bricks with straight composed posture",
+      "subtitle_lines": [
+        {
+          "speaker": "narrator",
+          "text": "将熄炭光里，师父端坐藤椅，",
+          "emotion": "静穆哀婉"
+        },
+        {
+          "speaker": "narrator",
+          "text": "已然无声坐化。",
+          "emotion": "凝滞停顿"
+        },
+        {
+          "speaker": "narrator",
+          "text": "沈砚没有喊叫，",
+          "emotion": "克制极深"
+        },
+        {
+          "speaker": "narrator",
+          "text": "只在冷砖上，安静地磕了三个头。",
+          "emotion": "哀而不伤"
+        }
+      ]
+    },
+    {
+      "shot_id": "S20",
+      "act": "第五幕·无声坐化",
+      "title_zh": "炭灰残图·秋雷映眸",
+      "duration_sec": 5.0,
+      "characters": [
+        "shenyan"
+      ],
+      "seed": 202620,
+      "camera_movement": "Extreme close-up on charred wax-sealed map corner held in Shen Yan's fingers, culminating in blinding white autumn lightning illuminating half of his cool resolute face",
+      "keyframe_prompt_en": "Keep the exact narrow lean face, cool dark phoenix eyes, wet black hair strands, and faint pale gray thumb-webbing scar of Shen Yan from the reference image. Vertical 9:16 iconic cliffhanger finale shot: foreground extreme close-up of Shen Yan's slender pale fingers pinching a small two-finger-wide charred yellowing mulberry-paper map corner coated in thick dark sealing wax pulled from warm ashes—on the unburned parchment sits an exquisite classical ink mountain peaks drawing coiled in cloud-sea rings, pierced straight into its core by a sharp vermilion-red and black ink line shooting upward from a tiny scorched corner dot; behind the map corner, a sudden stark white flash of distant autumn lightning bursts through the window illuminating half of Shen Yan's lean cold face and an unyielding dark gleam deep inside his obsidian eyes",
+      "motion_prompt_en": "Fine charred ash flakes drift gently like dark butterflies off the trembling parchment corner held between Shen Yan's pale fingers as the vermilion-and-black ink line leading into the cloud-shrouded mountain peaks catches red ember light, suddenly a stark white flash of distant autumn lightning flares through the oiled-paper window illuminating half of Shen Yan's stoic lean face and igniting a cold unyielding resolve deep within his black eyes, slow dramatic push-in to eye close-up",
+      "narration_zh": "穿堂风卷散纸灰，露出半角未燃尽的火漆残图——朱砂墨线自青崖井底破土，跨越三百里山河，死死扎进云海之上的玄微主脉！",
+      "dialogue_zh": "",
+      "sfx_cue": "远天闷雷轰隆炸响、静默收尾",
+      "voiceover": [
+        {
+          "speaker": "narrator",
+          "text": "穿堂风卷散纸灰，露出半角未燃尽的火漆残图——朱砂墨线自青崖井底破土，跨越三百里山河，死死扎进云海之上的玄微主脉！",
+          "emotion": "震撼收束"
+        }
+      ],
+      "wardrobe_state_zh": "沈砚：泥湿鸦青外袍，惨白秋雷电光照亮清瘦冷峻半张侧脸",
+      "active_tools_props": [
+        "火漆焦边桑皮纸残图(青崖→玄微主脉朱砂线)",
+        "温热黑炭灰",
+        "秋雷电光"
+      ],
+      "ref_chain": [
+        "char_shenyan.png",
+        "turnaround_shenyan.png",
+        "props_plot_artifacts.png"
+      ],
+      "speech_mode": "narration",
+      "speaking_character": "",
+      "expression_acting_zh": "沈砚闭口持残图，惨白秋雷电光骤亮半张清瘦侧脸，漆黑瞳孔深处燃起冷定不屈的决意",
+      "expression_acting_en": "Shen Yan keeps lips calmly closed in stark silent resolve without speaking, sudden white autumn lightning illuminating half of his lean stoic face and igniting an unyielding dark gleam deep within his obsidian eyes",
+      "subtitle_lines": [
+        {
+          "speaker": "narrator",
+          "text": "穿堂风卷散纸灰，露出半角火漆残图——",
+          "emotion": "悬念拉满"
+        },
+        {
+          "speaker": "narrator",
+          "text": "朱砂墨线自青崖井底破土，",
+          "emotion": "气势渐起"
+        },
+        {
+          "speaker": "narrator",
+          "text": "跨越三百里山河，",
+          "emotion": "宏阔推进"
+        },
+        {
+          "speaker": "narrator",
+          "text": "死死扎进云海之上的玄微主脉！",
+          "emotion": "惊雷收束"
+        }
+      ]
+    }
+  ],
+  "voice_cast": {
+    "narrator": {
+      "name_zh": "旁白（沉静古典说书感）",
+      "edge_voice": "zh-CN-YunjianNeural",
+      "rate": "-8%",
+      "pitch": "-4Hz",
+      "tone_note": "低沉克制、有历史厚重感与冷雨氛围，语速平稳不浮夸"
+    },
+    "shenyan": {
+      "name_zh": "沈砚（18岁冷静男主）",
+      "edge_voice": "zh-CN-YunxiNeural",
+      "rate": "-5%",
+      "pitch": "-2Hz",
+      "tone_note": "清朗沉静、情绪内敛、吐字利落，带少年冷静推演感"
+    },
+    "guxiaozhou": {
+      "name_zh": "顾小舟（16岁送饭少年）",
+      "edge_voice": "zh-CN-YunyangNeural",
+      "rate": "+10%",
+      "pitch": "+6Hz",
+      "tone_note": "语速稍急、少年气十足、透着惊慌与热心"
+    },
+    "zhoubowen": {
+      "name_zh": "周伯温（64岁老勘舆师）",
+      "edge_voice": "zh-CN-YunzeNeural",
+      "rate": "-14%",
+      "pitch": "-10Hz",
+      "tone_note": "苍老沙哑、缓慢低沉，平日挑剔平淡，见楔子时透出彻骨寒意"
+    },
+    "chenhenian": {
+      "name_zh": "陈鹤年（52岁圆滑监工）",
+      "edge_voice": "zh-CN-YunjianNeural",
+      "rate": "-2%",
+      "pitch": "+2Hz",
+      "tone_note": "表面客套热络、慢条斯理，话尾绵里藏针"
+    }
+  },
+  "wardrobe_variants": [
+    {
+      "id": "shenyan_well",
+      "character_id": "shenyan",
+      "name_zh": "沈砚·井下脱袍灰布短打三视图",
+      "ref_filename": "turnaround_shenyan_well.png",
+      "source_refs": [
+        "char_shenyan.png",
+        "turnaround_shenyan.png"
+      ],
+      "seed": 100201,
+      "scenes_used": [
+        "S09",
+        "S11",
+        "S12",
+        "S13",
+        "S14"
+      ],
+      "prompt_en": "Professional character costume-variant turnaround sheet showing the EXACT SAME 18-year-old East Asian young man (Shen Yan) from the reference images in THREE full-body standing views side-by-side from head to toe on a clean uniform neutral light gray studio background: LEFT FRONT view, CENTER SIDE PROFILE view, RIGHT BACK view. He has removed his outer crow-blue robe for descending into a deep underground well. Preserve his exact lean narrow oval face, sharp clean jawline, narrow cool dark phoenix eyes, ebony wooden hairpin with damp stray strands, pale cool skin, and faint gray scar on right thumb webbing. Costume across all three views: wearing ONLY his fitted dark slate-gray coarse cotton short work tunic (duanda) with sleeves tightly rolled and bound up to mid-forearms revealing damp pale wrists, dark brown waist belt carrying a palm-sized antique brass gas-test lamp, a 1-foot dark iron pry bar tucked into the sash, a small cloth pouch of silver testing needles, and a coil of wet hemp rope; dark gray cloth trousers bound snugly with leg wraps (puttees) and dark flat-soled cloth mountain shoes; the varnished aged green-bamboo surveyor box still strapped securely across his back with brown braided shoulder straps (clearly visible in side and back views). Identical height and proportions across all three views, dark Chinese xianxia realistic film aesthetic, soft even studio lighting, no text, no watermark."
+    },
+    {
+      "id": "shenyan_indoor",
+      "character_id": "shenyan",
+      "name_zh": "沈砚·室内解箱褪湿衫素衣三视图",
+      "ref_filename": "turnaround_shenyan_indoor.png",
+      "source_refs": [
+        "char_shenyan.png",
+        "turnaround_shenyan.png"
+      ],
+      "seed": 100202,
+      "scenes_used": [
+        "S05",
+        "S16",
+        "S17"
+      ],
+      "prompt_en": "Professional character costume-variant turnaround sheet showing the EXACT SAME 18-year-old East Asian young man (Shen Yan) from the reference images in THREE full-body standing views side-by-side from head to toe on a clean uniform neutral light gray studio background: LEFT FRONT view, CENTER SIDE PROFILE view, RIGHT BACK view. This is his indoor evening home attire after removing his wet outer robe and heavy bamboo backpack. Preserve his exact lean narrow oval face, sharp clean jawline, narrow cool dark phoenix eyes, pale skin, and ebony wooden hairpin. Costume across all three views: NO bamboo backpack and NO shoulder straps; wearing a clean dry pale ash-gray coarse linen inner cross-collar tunic layered loosely under a worn faded slate-indigo indoor house robe tied simply at the waist with a plain dark gray cloth sash, cuffs unfastened and relaxed at wrists, plain loose dark gray cloth trousers and dry indoor dark cloth shoes. Identical height and proportions across all three views, dark Chinese xianxia realistic film aesthetic, soft even studio lighting, no text, no watermark."
+    }
+  ],
+  "prop_sheets": [
+    {
+      "id": "surveyor_tools",
+      "name_zh": "走山人全套勘舆工具道具表",
+      "ref_filename": "props_surveyor_tools.png",
+      "seed": 100301,
+      "items_zh": [
+        "开箱青竹勘舆箱(内含罗盘/炭笔/桑皮纸/生石灰/劣质引火符)",
+        "黄铜试气铜灯(橘黄泛青晕)",
+        "包铜旧罗盘",
+        "阳盐白银验浊针(含发乌对照)",
+        "一尺短铁钎与桐油纸伞",
+        "陈鹤年黑铁核桃"
+      ],
+      "prompt_en": "Professional film production prop reference sheet for a dark realistic Chinese xianxia movie, clean neutral light gray studio background, photorealistic tactile material rendering, soft even studio lighting, displaying six traditional ancient Chinese surveyor tools cleanly separated with strictly NO text or labels: TOP LEFT an open rectangular tung-oil varnished dark green-bamboo surveyor chest showing wooden compartments with rolled yellowed mulberry paper maps, charcoal sticks, a small linen lime-powder sack, and two weathered yellow paper talismans; TOP CENTER a palm-sized antique tarnished brass windproof gas-test lantern with thin mica glass panels showing a small orange flame rimmed with faint pale cyan glow and a braided hemp hanging loop; TOP RIGHT an antique brass-rimmed dark wooden Chinese compass (luopan) with weathered dial; BOTTOM LEFT three slender polished silver testing needles beside a folded gray cloth needle roll with one needle tip tarnished pitch-black ink; BOTTOM CENTER a 1-foot forged dark iron pry-bar chisel next to a traditional dark brown oiled-paper bamboo rain umbrella; BOTTOM RIGHT two glossy dark patina black iron hand-walnuts side by side. Ultra crisp realism, no text, no watermark."
+    },
+    {
+      "id": "plot_artifacts",
+      "name_zh": "第一章核心剧情法器与线索道具表",
+      "ref_filename": "props_plot_artifacts.png",
+      "seed": 100302,
+      "items_zh": [
+        "半截四棱古符玄铁楔(带新断亮碴)",
+        "防潮油纸包与黑泥样竹筒",
+        "红泥炭盆/黑陶药罐/豁口姜汤粗瓷碗",
+        "炭灰中火漆焦边残图(青崖→玄微主脉)"
+      ],
+      "prompt_en": "Professional film production hero-prop reference sheet for a dark realistic Chinese xianxia movie, clean neutral light gray studio background, photorealistic tactile material rendering, soft even studio lighting, displaying four crucial story artifacts cleanly arranged in a 2x2 grid with strictly NO text or labels: TOP LEFT a 4-inch heavy four-sided tapered pitch-black iron wedge (xuantie wedge) shown from two angles, covered in ancient intricate recessed spiritual rune grooves with damp black mud traces and a jagged freshly fractured shiny metallic broken tip; TOP RIGHT a waterproof dark oiled-paper folded parcel tied with hemp twine next to a damp green-bamboo sample tube filled with dark gray well mud; BOTTOM LEFT a humble red-clay charcoal brazier glowing dimly with dark orange embers and fluffy black paper ashes, beside a soot-blackened clay herbal medicine pot and a chipped coarse stoneware tea bowl; BOTTOM RIGHT a small two-finger-wide charred unburned corner scrap of thick yellowed mulberry-paper map coated in dark crimson sealing wax, showing delicate ink-wash cloud-shrouded mountain peaks pierced straight into the peak center by a sharp thin vermilion-red and black ink line leading from a tiny scorched corner dot. Ultra detailed realism, no text, no watermark."
+    }
+  ]
+}

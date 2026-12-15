@@ -1,0 +1,2178 @@
+{
+  "last_node_id": 47,
+  "last_link_id": 50,
+  "nodes": [
+    {
+      "id": 1,
+      "type": "UNETLoader",
+      "pos": [
+        60,
+        100
+      ],
+      "size": [
+        330,
+        85
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "MODEL",
+          "type": "MODEL",
+          "links": [
+            19
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "UNETLoader"
+      },
+      "widgets_values": [
+        "flux1-dev-kontext_fp8_scaled.safetensors",
+        "default"
+      ],
+      "title": "加载 FLUX Kontext 模型"
+    },
+    {
+      "id": 2,
+      "type": "DualCLIPLoader",
+      "pos": [
+        60,
+        215
+      ],
+      "size": [
+        330,
+        130
+      ],
+      "flags": {},
+      "order": 1,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "CLIP",
+          "type": "CLIP",
+          "links": [
+            10
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "DualCLIPLoader"
+      },
+      "widgets_values": [
+        "clip_l.safetensors",
+        "t5xxl_fp8_e4m3fn_scaled.safetensors",
+        "flux",
+        "default"
+      ],
+      "title": "加载 FLUX 双文本编码器"
+    },
+    {
+      "id": 3,
+      "type": "VAELoader",
+      "pos": [
+        60,
+        380
+      ],
+      "size": [
+        330,
+        70
+      ],
+      "flags": {},
+      "order": 2,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "VAE",
+          "type": "VAE",
+          "links": [
+            3,
+            6,
+            9,
+            24
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "VAELoader"
+      },
+      "widgets_values": [
+        "ae.safetensors"
+      ],
+      "title": "加载 FLUX VAE"
+    },
+    {
+      "id": 4,
+      "type": "LoadImage",
+      "pos": [
+        420,
+        100
+      ],
+      "size": [
+        250,
+        210
+      ],
+      "flags": {},
+      "order": 3,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            1
+          ],
+          "slot_index": 0
+        },
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "links": [],
+          "slot_index": 1
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "LoadImage"
+      },
+      "widgets_values": [
+        "char_shenyan.png",
+        "image"
+      ],
+      "title": "参考1 · 人脸特写 (char_shenyan.png)"
+    },
+    {
+      "id": 5,
+      "type": "FluxKontextImageScale",
+      "pos": [
+        420,
+        335
+      ],
+      "size": [
+        250,
+        55
+      ],
+      "flags": {},
+      "order": 4,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "link": 1
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            2
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "FluxKontextImageScale"
+      },
+      "widgets_values": [],
+      "title": "缩放人脸参考"
+    },
+    {
+      "id": 6,
+      "type": "VAEEncode",
+      "pos": [
+        420,
+        415
+      ],
+      "size": [
+        250,
+        55
+      ],
+      "flags": {},
+      "order": 5,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "pixels",
+          "type": "IMAGE",
+          "link": 2
+        },
+        {
+          "name": "vae",
+          "type": "VAE",
+          "link": 3
+        }
+      ],
+      "outputs": [
+        {
+          "name": "LATENT",
+          "type": "LATENT",
+          "links": [
+            12
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "VAEEncode"
+      },
+      "widgets_values": [],
+      "title": "人脸 Latent 编码"
+    },
+    {
+      "id": 40,
+      "type": "LoadImage",
+      "pos": [
+        700,
+        100
+      ],
+      "size": [
+        250,
+        210
+      ],
+      "flags": {},
+      "order": 6,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            4
+          ],
+          "slot_index": 0
+        },
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "links": [],
+          "slot_index": 1
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "LoadImage"
+      },
+      "widgets_values": [
+        "turnaround_shenyan.png",
+        "image"
+      ],
+      "title": "参考2 · 场景服装三视图 (turnaround_shenyan.png)"
+    },
+    {
+      "id": 41,
+      "type": "FluxKontextImageScale",
+      "pos": [
+        700,
+        335
+      ],
+      "size": [
+        250,
+        55
+      ],
+      "flags": {},
+      "order": 7,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "link": 4
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            5
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "FluxKontextImageScale"
+      },
+      "widgets_values": [],
+      "title": "缩放服装三视图"
+    },
+    {
+      "id": 42,
+      "type": "VAEEncode",
+      "pos": [
+        700,
+        415
+      ],
+      "size": [
+        250,
+        55
+      ],
+      "flags": {},
+      "order": 8,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "pixels",
+          "type": "IMAGE",
+          "link": 5
+        },
+        {
+          "name": "vae",
+          "type": "VAE",
+          "link": 6
+        }
+      ],
+      "outputs": [
+        {
+          "name": "LATENT",
+          "type": "LATENT",
+          "links": [
+            14
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "VAEEncode"
+      },
+      "widgets_values": [],
+      "title": "三视图 Latent 编码"
+    },
+    {
+      "id": 44,
+      "type": "LoadImage",
+      "pos": [
+        980,
+        100
+      ],
+      "size": [
+        250,
+        210
+      ],
+      "flags": {},
+      "order": 9,
+      "mode": 4,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            7
+          ],
+          "slot_index": 0
+        },
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "links": [],
+          "slot_index": 1
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "LoadImage"
+      },
+      "widgets_values": [
+        "props_surveyor_tools.png",
+        "image"
+      ],
+      "title": "参考3 · 道具表 (可选·选好图按Ctrl+B启用)"
+    },
+    {
+      "id": 45,
+      "type": "FluxKontextImageScale",
+      "pos": [
+        980,
+        335
+      ],
+      "size": [
+        250,
+        55
+      ],
+      "flags": {},
+      "order": 10,
+      "mode": 4,
+      "inputs": [
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "link": 7
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            8
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "FluxKontextImageScale"
+      },
+      "widgets_values": [],
+      "title": "缩放道具表"
+    },
+    {
+      "id": 46,
+      "type": "VAEEncode",
+      "pos": [
+        980,
+        415
+      ],
+      "size": [
+        250,
+        55
+      ],
+      "flags": {},
+      "order": 11,
+      "mode": 4,
+      "inputs": [
+        {
+          "name": "pixels",
+          "type": "IMAGE",
+          "link": 8
+        },
+        {
+          "name": "vae",
+          "type": "VAE",
+          "link": 9
+        }
+      ],
+      "outputs": [
+        {
+          "name": "LATENT",
+          "type": "LATENT",
+          "links": [
+            16
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "VAEEncode"
+      },
+      "widgets_values": [],
+      "title": "道具 Latent 编码"
+    },
+    {
+      "id": 7,
+      "type": "CLIPTextEncode",
+      "pos": [
+        1260,
+        100
+      ],
+      "size": [
+        420,
+        185
+      ],
+      "flags": {},
+      "order": 12,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "clip",
+          "type": "CLIP",
+          "link": 10
+        }
+      ],
+      "outputs": [
+        {
+          "name": "CONDITIONING",
+          "type": "CONDITIONING",
+          "links": [
+            11,
+            18
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "CLIPTextEncode"
+      },
+      "widgets_values": [
+        "Cinematic dark Chinese xianxia donghua 2.5D semi-realistic film aesthetic, subtle traditional ink-wash atmospheric depth blended with tactile photorealistic lighting, moody cold slate-blue and damp charcoal color palette, muted desaturated tones, fine rain mist, volumetric cinematic lighting, ultra-detailed skin texture and wet fabric folds, shallow depth of field, 35mm anamorphic lens feel, vertical 9:16 composition, no text, no watermark, no modern elements. Keep exact facial features from Ref 1 and exact full-body crow-blue robe, bamboo surveyor box, and mountain shoes from Ref 2. Keep the exact face, hairstyle, ebony hairpin, crow-blue linen robe, gray wrist wraps, and pale gray scar on right thumb webbing of the young man from the reference image. Vertical 9:16 medium close-up under rain-soaked dark wooden eaves, 18-year-old Shen Yan stepping out of a weathered clay courtyard doorway, narrow lean oval face cool and calm, dark phoenix eyes looking up steadily at overcast rain sky, damp black hair strands stuck to pale temple, right hand adjusting oiled-paper umbrella ribs revealing the faint pale gray scar at thumb webbing, green-bamboo surveyor box strapped behind shoulders"
+      ],
+      "title": "分镜关键帧提示词 (默认: S02 沈砚檐下观风)"
+    },
+    {
+      "id": 8,
+      "type": "ReferenceLatent",
+      "pos": [
+        1260,
+        315
+      ],
+      "size": [
+        200,
+        65
+      ],
+      "flags": {},
+      "order": 13,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "conditioning",
+          "type": "CONDITIONING",
+          "link": 11
+        },
+        {
+          "name": "latent",
+          "type": "LATENT",
+          "link": 12,
+          "shape": 7
+        }
+      ],
+      "outputs": [
+        {
+          "name": "CONDITIONING",
+          "type": "CONDITIONING",
+          "links": [
+            13
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "ReferenceLatent"
+      },
+      "widgets_values": [],
+      "title": "注入锁脸 Latent"
+    },
+    {
+      "id": 43,
+      "type": "ReferenceLatent",
+      "pos": [
+        1480,
+        315
+      ],
+      "size": [
+        200,
+        65
+      ],
+      "flags": {},
+      "order": 14,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "conditioning",
+          "type": "CONDITIONING",
+          "link": 13
+        },
+        {
+          "name": "latent",
+          "type": "LATENT",
+          "link": 14,
+          "shape": 7
+        }
+      ],
+      "outputs": [
+        {
+          "name": "CONDITIONING",
+          "type": "CONDITIONING",
+          "links": [
+            15
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "ReferenceLatent"
+      },
+      "widgets_values": [],
+      "title": "追加场景换装三视图"
+    },
+    {
+      "id": 47,
+      "type": "ReferenceLatent",
+      "pos": [
+        1260,
+        410
+      ],
+      "size": [
+        200,
+        65
+      ],
+      "flags": {},
+      "order": 15,
+      "mode": 4,
+      "inputs": [
+        {
+          "name": "conditioning",
+          "type": "CONDITIONING",
+          "link": 15
+        },
+        {
+          "name": "latent",
+          "type": "LATENT",
+          "link": 16,
+          "shape": 7
+        }
+      ],
+      "outputs": [
+        {
+          "name": "CONDITIONING",
+          "type": "CONDITIONING",
+          "links": [
+            17
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "ReferenceLatent"
+      },
+      "widgets_values": [],
+      "title": "追加场景道具表 (默认Bypass)"
+    },
+    {
+      "id": 9,
+      "type": "FluxGuidance",
+      "pos": [
+        1480,
+        410
+      ],
+      "size": [
+        200,
+        65
+      ],
+      "flags": {},
+      "order": 16,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "conditioning",
+          "type": "CONDITIONING",
+          "link": 17
+        }
+      ],
+      "outputs": [
+        {
+          "name": "CONDITIONING",
+          "type": "CONDITIONING",
+          "links": [
+            20
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "FluxGuidance"
+      },
+      "widgets_values": [
+        2.5
+      ],
+      "title": "Kontext 引导 (2.5)"
+    },
+    {
+      "id": 10,
+      "type": "ConditioningZeroOut",
+      "pos": [
+        1260,
+        505
+      ],
+      "size": [
+        200,
+        65
+      ],
+      "flags": {},
+      "order": 17,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "conditioning",
+          "type": "CONDITIONING",
+          "link": 18
+        }
+      ],
+      "outputs": [
+        {
+          "name": "CONDITIONING",
+          "type": "CONDITIONING",
+          "links": [
+            21
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "ConditioningZeroOut"
+      },
+      "widgets_values": [],
+      "title": "空负向条件"
+    },
+    {
+      "id": 11,
+      "type": "EmptySD3LatentImage",
+      "pos": [
+        1480,
+        505
+      ],
+      "size": [
+        200,
+        110
+      ],
+      "flags": {},
+      "order": 18,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "LATENT",
+          "type": "LATENT",
+          "links": [
+            22
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "EmptySD3LatentImage"
+      },
+      "widgets_values": [
+        752,
+        1392,
+        1
+      ],
+      "title": "9:16 潜空间"
+    },
+    {
+      "id": 12,
+      "type": "KSampler",
+      "pos": [
+        1710,
+        100
+      ],
+      "size": [
+        320,
+        270
+      ],
+      "flags": {},
+      "order": 19,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 19
+        },
+        {
+          "name": "positive",
+          "type": "CONDITIONING",
+          "link": 20
+        },
+        {
+          "name": "negative",
+          "type": "CONDITIONING",
+          "link": 21
+        },
+        {
+          "name": "latent_image",
+          "type": "LATENT",
+          "link": 22
+        }
+      ],
+      "outputs": [
+        {
+          "name": "LATENT",
+          "type": "LATENT",
+          "links": [
+            23
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "KSampler"
+      },
+      "widgets_values": [
+        202602,
+        "fixed",
+        25,
+        1.0,
+        "euler",
+        "simple",
+        1.0
+      ],
+      "title": "关键帧采样器"
+    },
+    {
+      "id": 13,
+      "type": "VAEDecode",
+      "pos": [
+        1710,
+        400
+      ],
+      "size": [
+        160,
+        60
+      ],
+      "flags": {},
+      "order": 20,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "samples",
+          "type": "LATENT",
+          "link": 23
+        },
+        {
+          "name": "vae",
+          "type": "VAE",
+          "link": 24
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            25
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "VAEDecode"
+      },
+      "widgets_values": [],
+      "title": "关键帧解码"
+    },
+    {
+      "id": 14,
+      "type": "ImageScale",
+      "pos": [
+        1890,
+        400
+      ],
+      "size": [
+        160,
+        130
+      ],
+      "flags": {},
+      "order": 21,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "link": 25
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            26,
+            34
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "ImageScale"
+      },
+      "widgets_values": [
+        "lanczos",
+        720,
+        1280,
+        "disabled"
+      ],
+      "title": "对齐 720x1280"
+    },
+    {
+      "id": 15,
+      "type": "SaveImage",
+      "pos": [
+        2080,
+        100
+      ],
+      "size": [
+        330,
+        460
+      ],
+      "flags": {},
+      "order": 22,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": 26
+        }
+      ],
+      "outputs": [],
+      "properties": {
+        "Node name for S&R": "SaveImage"
+      },
+      "widgets_values": [
+        "kanshanji_ch01/all_in_one/S02_keyframe"
+      ],
+      "title": "预览并保存三锁首帧"
+    },
+    {
+      "id": 21,
+      "type": "UNETLoader",
+      "pos": [
+        60,
+        800
+      ],
+      "size": [
+        340,
+        85
+      ],
+      "flags": {},
+      "order": 23,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "MODEL",
+          "type": "MODEL",
+          "links": [
+            27
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "UNETLoader"
+      },
+      "widgets_values": [
+        "wan2.2_i2v_high_noise_14B_fp8_scaled.safetensors",
+        "default"
+      ],
+      "title": "Wan2.2 高噪专家 (14B FP8)"
+    },
+    {
+      "id": 22,
+      "type": "UNETLoader",
+      "pos": [
+        60,
+        915
+      ],
+      "size": [
+        340,
+        85
+      ],
+      "flags": {},
+      "order": 24,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "MODEL",
+          "type": "MODEL",
+          "links": [
+            28
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "UNETLoader"
+      },
+      "widgets_values": [
+        "wan2.2_i2v_low_noise_14B_fp8_scaled.safetensors",
+        "default"
+      ],
+      "title": "Wan2.2 低噪专家 (14B FP8)"
+    },
+    {
+      "id": 23,
+      "type": "ModelSamplingSD3",
+      "pos": [
+        420,
+        800
+      ],
+      "size": [
+        210,
+        65
+      ],
+      "flags": {},
+      "order": 25,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 27
+        }
+      ],
+      "outputs": [
+        {
+          "name": "MODEL",
+          "type": "MODEL",
+          "links": [
+            35
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "ModelSamplingSD3"
+      },
+      "widgets_values": [
+        5.0
+      ],
+      "title": "高噪 Shift 5.0"
+    },
+    {
+      "id": 24,
+      "type": "ModelSamplingSD3",
+      "pos": [
+        420,
+        915
+      ],
+      "size": [
+        210,
+        65
+      ],
+      "flags": {},
+      "order": 26,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 28
+        }
+      ],
+      "outputs": [
+        {
+          "name": "MODEL",
+          "type": "MODEL",
+          "links": [
+            39
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "ModelSamplingSD3"
+      },
+      "widgets_values": [
+        5.0
+      ],
+      "title": "低噪 Shift 5.0"
+    },
+    {
+      "id": 25,
+      "type": "CLIPLoader",
+      "pos": [
+        60,
+        1035
+      ],
+      "size": [
+        340,
+        105
+      ],
+      "flags": {},
+      "order": 27,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "CLIP",
+          "type": "CLIP",
+          "links": [
+            29,
+            30
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "CLIPLoader"
+      },
+      "widgets_values": [
+        "umt5_xxl_fp8_e4m3fn_scaled.safetensors",
+        "wan",
+        "default"
+      ],
+      "title": "Wan UMT5-XXL 编码器"
+    },
+    {
+      "id": 26,
+      "type": "VAELoader",
+      "pos": [
+        60,
+        1170
+      ],
+      "size": [
+        340,
+        70
+      ],
+      "flags": {},
+      "order": 28,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "VAE",
+          "type": "VAE",
+          "links": [
+            33,
+            44
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "VAELoader"
+      },
+      "widgets_values": [
+        "wan_2.1_vae.safetensors"
+      ],
+      "title": "Wan 2.1 VAE"
+    },
+    {
+      "id": 27,
+      "type": "CLIPTextEncode",
+      "pos": [
+        420,
+        1035
+      ],
+      "size": [
+        440,
+        175
+      ],
+      "flags": {},
+      "order": 29,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "clip",
+          "type": "CLIP",
+          "link": 29
+        }
+      ],
+      "outputs": [
+        {
+          "name": "CONDITIONING",
+          "type": "CONDITIONING",
+          "links": [
+            31
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "CLIPTextEncode"
+      },
+      "widgets_values": [
+        "Shen Yan calmly raises his oiled-paper umbrella under the dripping eaves, subtle breeze moves damp black hair strands across his pale temple, his narrow dark eyes shift calmly upward observing wind direction with minimal blinking, fine rain mist drifts past the dark eaves, gentle cinematic push-in, Cinematic dark Chinese xianxia donghua 2.5D semi-realistic film aesthetic, subtle traditional ink-wash atmospheric depth blended with tactile photorealistic lighting, moody cold slate-blue and damp charcoal color palette, muted desaturated tones, fine rain mist, volumetric cinematic lighting, ultra-detailed skin texture and wet fabric folds, shallow depth of field, 35mm anamorphic lens feel, vertical 9:16 composition, no text, no watermark, no modern elements"
+      ],
+      "title": "视频动态与生态微动作提示词"
+    },
+    {
+      "id": 28,
+      "type": "CLIPTextEncode",
+      "pos": [
+        420,
+        1240
+      ],
+      "size": [
+        440,
+        150
+      ],
+      "flags": {},
+      "order": 30,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "clip",
+          "type": "CLIP",
+          "link": 30
+        }
+      ],
+      "outputs": [
+        {
+          "name": "CONDITIONING",
+          "type": "CONDITIONING",
+          "links": [
+            32
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "CLIPTextEncode"
+      },
+      "widgets_values": [
+        "色调艳丽，过曝，静态，细节模糊不清，字幕，风格，作品，画作，画面，静止，整体发灰，最差质量，低质量，JPEG压缩残留，丑陋的，残缺的，多余的手指，画得不好的手部，画得不好的脸部，畸形的，毁容的，形态畸形的肢体，手指融合，静止不动的画面，杂乱的背景，三条腿，背景人很多，倒着走, modern clothes, bright neon colors, plastic doll skin, over-saturated, chibi, cartoonish, flat anime cel shading, blurry face, deformed hands, extra fingers, distorted eyes, inconsistent clothing, text, watermark, subtitle, logo, jitter, flicker, morphing face, lowres, jpeg artifacts"
+      ],
+      "title": "视频负向提示词"
+    },
+    {
+      "id": 29,
+      "type": "WanImageToVideo",
+      "pos": [
+        890,
+        800
+      ],
+      "size": [
+        310,
+        210
+      ],
+      "flags": {},
+      "order": 31,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "positive",
+          "type": "CONDITIONING",
+          "link": 31
+        },
+        {
+          "name": "negative",
+          "type": "CONDITIONING",
+          "link": 32
+        },
+        {
+          "name": "vae",
+          "type": "VAE",
+          "link": 33
+        },
+        {
+          "name": "clip_vision_output",
+          "type": "CLIP_VISION_OUTPUT",
+          "link": null,
+          "shape": 7
+        },
+        {
+          "name": "start_image",
+          "type": "IMAGE",
+          "link": 34,
+          "shape": 7
+        }
+      ],
+      "outputs": [
+        {
+          "name": "positive",
+          "type": "CONDITIONING",
+          "links": [
+            36,
+            40
+          ],
+          "slot_index": 0
+        },
+        {
+          "name": "negative",
+          "type": "CONDITIONING",
+          "links": [
+            37,
+            41
+          ],
+          "slot_index": 1
+        },
+        {
+          "name": "latent",
+          "type": "LATENT",
+          "links": [
+            38
+          ],
+          "slot_index": 2
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "WanImageToVideo"
+      },
+      "widgets_values": [
+        720,
+        1280,
+        81,
+        1
+      ],
+      "title": "Wan2.2 竖屏视频条件 (720x1280, 81帧)"
+    },
+    {
+      "id": 30,
+      "type": "KSamplerAdvanced",
+      "pos": [
+        890,
+        1050
+      ],
+      "size": [
+        320,
+        360
+      ],
+      "flags": {},
+      "order": 32,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 35
+        },
+        {
+          "name": "positive",
+          "type": "CONDITIONING",
+          "link": 36
+        },
+        {
+          "name": "negative",
+          "type": "CONDITIONING",
+          "link": 37
+        },
+        {
+          "name": "latent_image",
+          "type": "LATENT",
+          "link": 38
+        }
+      ],
+      "outputs": [
+        {
+          "name": "LATENT",
+          "type": "LATENT",
+          "links": [
+            42
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "KSamplerAdvanced"
+      },
+      "widgets_values": [
+        "enable",
+        202602,
+        "fixed",
+        20,
+        3.5,
+        "euler",
+        "simple",
+        0,
+        10,
+        "enable"
+      ],
+      "title": "第一段·高噪采样 (0->10)"
+    },
+    {
+      "id": 31,
+      "type": "KSamplerAdvanced",
+      "pos": [
+        1240,
+        1050
+      ],
+      "size": [
+        320,
+        360
+      ],
+      "flags": {},
+      "order": 33,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 39
+        },
+        {
+          "name": "positive",
+          "type": "CONDITIONING",
+          "link": 40
+        },
+        {
+          "name": "negative",
+          "type": "CONDITIONING",
+          "link": 41
+        },
+        {
+          "name": "latent_image",
+          "type": "LATENT",
+          "link": 42
+        }
+      ],
+      "outputs": [
+        {
+          "name": "LATENT",
+          "type": "LATENT",
+          "links": [
+            43
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "KSamplerAdvanced"
+      },
+      "widgets_values": [
+        "disable",
+        0,
+        "fixed",
+        20,
+        3.5,
+        "euler",
+        "simple",
+        10,
+        10000,
+        "disable"
+      ],
+      "title": "第二段·低噪采样 (10->20)"
+    },
+    {
+      "id": 32,
+      "type": "VAEDecode",
+      "pos": [
+        1640,
+        800
+      ],
+      "size": [
+        180,
+        60
+      ],
+      "flags": {},
+      "order": 34,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "samples",
+          "type": "LATENT",
+          "link": 43
+        },
+        {
+          "name": "vae",
+          "type": "VAE",
+          "link": 44
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            46
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "VAEDecode"
+      },
+      "widgets_values": [],
+      "title": "视频解码"
+    },
+    {
+      "id": 33,
+      "type": "UpscaleModelLoader",
+      "pos": [
+        1640,
+        900
+      ],
+      "size": [
+        310,
+        70
+      ],
+      "flags": {},
+      "order": 35,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "UPSCALE_MODEL",
+          "type": "UPSCALE_MODEL",
+          "links": [
+            45
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "UpscaleModelLoader"
+      },
+      "widgets_values": [
+        "RealESRGAN_x2plus.pth"
+      ],
+      "title": "加载 2x 超分模型"
+    },
+    {
+      "id": 34,
+      "type": "ImageUpscaleWithModel",
+      "pos": [
+        1990,
+        800
+      ],
+      "size": [
+        260,
+        65
+      ],
+      "flags": {},
+      "order": 36,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "upscale_model",
+          "type": "UPSCALE_MODEL",
+          "link": 45
+        },
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "link": 46
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            47
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "ImageUpscaleWithModel"
+      },
+      "widgets_values": [],
+      "title": "AI 2x 超分"
+    },
+    {
+      "id": 35,
+      "type": "ImageScale",
+      "pos": [
+        1990,
+        905
+      ],
+      "size": [
+        320,
+        130
+      ],
+      "flags": {},
+      "order": 37,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "link": 47
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            48
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "ImageScale"
+      },
+      "widgets_values": [
+        "lanczos",
+        1440,
+        2560,
+        "disabled"
+      ],
+      "title": "精确锁定 2K 竖屏 (1440x2560)"
+    },
+    {
+      "id": 36,
+      "type": "CreateVideo",
+      "pos": [
+        1990,
+        1075
+      ],
+      "size": [
+        320,
+        150
+      ],
+      "flags": {},
+      "order": 38,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": 48
+        },
+        {
+          "name": "audio",
+          "type": "AUDIO",
+          "link": 49,
+          "shape": 7
+        }
+      ],
+      "outputs": [
+        {
+          "name": "VIDEO",
+          "type": "VIDEO",
+          "links": [
+            50
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "CreateVideo"
+      },
+      "widgets_values": [
+        16.0
+      ],
+      "title": "封装 2K 视频流 (支持配音)"
+    },
+    {
+      "id": 39,
+      "type": "LoadAudio",
+      "pos": [
+        1640,
+        1075
+      ],
+      "size": [
+        310,
+        140
+      ],
+      "flags": {},
+      "order": 39,
+      "mode": 4,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "AUDIO",
+          "type": "AUDIO",
+          "links": [
+            49
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "LoadAudio"
+      },
+      "widgets_values": [
+        "S02.mp3",
+        "audio"
+      ],
+      "title": "加载本镜配音 (选音频后按Ctrl+B启用)"
+    },
+    {
+      "id": 37,
+      "type": "SaveVideo",
+      "pos": [
+        1990,
+        1265
+      ],
+      "size": [
+        340,
+        190
+      ],
+      "flags": {},
+      "order": 40,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "video",
+          "type": "VIDEO",
+          "link": 50
+        }
+      ],
+      "outputs": [],
+      "properties": {
+        "Node name for S&R": "SaveVideo"
+      },
+      "widgets_values": [
+        "kanshanji_ch01/all_in_one/S02_2k",
+        "auto",
+        "auto"
+      ],
+      "title": "导出 2K 竖屏有声 MP4"
+    },
+    {
+      "id": 38,
+      "type": "Note",
+      "pos": [
+        2470,
+        100
+      ],
+      "size": [
+        420,
+        520
+      ],
+      "flags": {},
+      "order": 41,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "properties": {
+        "Node name for S&R": "Note"
+      },
+      "widgets_values": [
+        "【单画布全链路：人脸 + 场景换装三视图 + 场景道具表 → 2K 有声视频】\n\n• 100% 核心原生节点，拖进 ComfyUI 零红框。\n• 参考1 (char_shenyan.png) + 参考2 (turnaround_shenyan.png) 已默认激活，复制 comfyui_input_ready/ 下 8 张 PNG 到 ComfyUI/input/ 即可直接 Queue。\n• 参考3 (道具表，节点 44-47) 默认 Bypass，跑完 01c_prop_sheet_flux_ui.json 后选中 44-47 按 Ctrl+B 即可同时锁死工具和法器外观！\n\n【全自动跑完全章 20 镜自动换装 + 道具锁定 + 五角色配音 + 2K 60fps？】\n执行：\npython3 run_ch01_auto.py --server http://127.0.0.1:8188 --mode auto --auto-rain-sfx --burn-subtitles"
+      ],
+      "title": "三锁引擎 (人脸+换装三视图+工具道具表) 说明",
+      "color": "#432",
+      "bgcolor": "#653"
+    }
+  ],
+  "links": [
+    [
+      1,
+      4,
+      0,
+      5,
+      0,
+      "IMAGE"
+    ],
+    [
+      2,
+      5,
+      0,
+      6,
+      0,
+      "IMAGE"
+    ],
+    [
+      3,
+      3,
+      0,
+      6,
+      1,
+      "VAE"
+    ],
+    [
+      4,
+      40,
+      0,
+      41,
+      0,
+      "IMAGE"
+    ],
+    [
+      5,
+      41,
+      0,
+      42,
+      0,
+      "IMAGE"
+    ],
+    [
+      6,
+      3,
+      0,
+      42,
+      1,
+      "VAE"
+    ],
+    [
+      7,
+      44,
+      0,
+      45,
+      0,
+      "IMAGE"
+    ],
+    [
+      8,
+      45,
+      0,
+      46,
+      0,
+      "IMAGE"
+    ],
+    [
+      9,
+      3,
+      0,
+      46,
+      1,
+      "VAE"
+    ],
+    [
+      10,
+      2,
+      0,
+      7,
+      0,
+      "CLIP"
+    ],
+    [
+      11,
+      7,
+      0,
+      8,
+      0,
+      "CONDITIONING"
+    ],
+    [
+      12,
+      6,
+      0,
+      8,
+      1,
+      "LATENT"
+    ],
+    [
+      13,
+      8,
+      0,
+      43,
+      0,
+      "CONDITIONING"
+    ],
+    [
+      14,
+      42,
+      0,
+      43,
+      1,
+      "LATENT"
+    ],
+    [
+      15,
+      43,
+      0,
+      47,
+      0,
+      "CONDITIONING"
+    ],
+    [
+      16,
+      46,
+      0,
+      47,
+      1,
+      "LATENT"
+    ],
+    [
+      17,
+      47,
+      0,
+      9,
+      0,
+      "CONDITIONING"
+    ],
+    [
+      18,
+      7,
+      0,
+      10,
+      0,
+      "CONDITIONING"
+    ],
+    [
+      19,
+      1,
+      0,
+      12,
+      0,
+      "MODEL"
+    ],
+    [
+      20,
+      9,
+      0,
+      12,
+      1,
+      "CONDITIONING"
+    ],
+    [
+      21,
+      10,
+      0,
+      12,
+      2,
+      "CONDITIONING"
+    ],
+    [
+      22,
+      11,
+      0,
+      12,
+      3,
+      "LATENT"
+    ],
+    [
+      23,
+      12,
+      0,
+      13,
+      0,
+      "LATENT"
+    ],
+    [
+      24,
+      3,
+      0,
+      13,
+      1,
+      "VAE"
+    ],
+    [
+      25,
+      13,
+      0,
+      14,
+      0,
+      "IMAGE"
+    ],
+    [
+      26,
+      14,
+      0,
+      15,
+      0,
+      "IMAGE"
+    ],
+    [
+      27,
+      21,
+      0,
+      23,
+      0,
+      "MODEL"
+    ],
+    [
+      28,
+      22,
+      0,
+      24,
+      0,
+      "MODEL"
+    ],
+    [
+      29,
+      25,
+      0,
+      27,
+      0,
+      "CLIP"
+    ],
+    [
+      30,
+      25,
+      0,
+      28,
+      0,
+      "CLIP"
+    ],
+    [
+      31,
+      27,
+      0,
+      29,
+      0,
+      "CONDITIONING"
+    ],
+    [
+      32,
+      28,
+      0,
+      29,
+      1,
+      "CONDITIONING"
+    ],
+    [
+      33,
+      26,
+      0,
+      29,
+      2,
+      "VAE"
+    ],
+    [
+      34,
+      14,
+      0,
+      29,
+      4,
+      "IMAGE"
+    ],
+    [
+      35,
+      23,
+      0,
+      30,
+      0,
+      "MODEL"
+    ],
+    [
+      36,
+      29,
+      0,
+      30,
+      1,
+      "CONDITIONING"
+    ],
+    [
+      37,
+      29,
+      1,
+      30,
+      2,
+      "CONDITIONING"
+    ],
+    [
+      38,
+      29,
+      2,
+      30,
+      3,
+      "LATENT"
+    ],
+    [
+      39,
+      24,
+      0,
+      31,
+      0,
+      "MODEL"
+    ],
+    [
+      40,
+      29,
+      0,
+      31,
+      1,
+      "CONDITIONING"
+    ],
+    [
+      41,
+      29,
+      1,
+      31,
+      2,
+      "CONDITIONING"
+    ],
+    [
+      42,
+      30,
+      0,
+      31,
+      3,
+      "LATENT"
+    ],
+    [
+      43,
+      31,
+      0,
+      32,
+      0,
+      "LATENT"
+    ],
+    [
+      44,
+      26,
+      0,
+      32,
+      1,
+      "VAE"
+    ],
+    [
+      45,
+      33,
+      0,
+      34,
+      0,
+      "UPSCALE_MODEL"
+    ],
+    [
+      46,
+      32,
+      0,
+      34,
+      1,
+      "IMAGE"
+    ],
+    [
+      47,
+      34,
+      0,
+      35,
+      0,
+      "IMAGE"
+    ],
+    [
+      48,
+      35,
+      0,
+      36,
+      0,
+      "IMAGE"
+    ],
+    [
+      49,
+      39,
+      0,
+      36,
+      1,
+      "AUDIO"
+    ],
+    [
+      50,
+      36,
+      0,
+      37,
+      0,
+      "VIDEO"
+    ]
+  ],
+  "groups": [
+    {
+      "id": 1,
+      "title": "模块A · 三路锁图 (人脸 + 场景换装三视图 + 场景道具表) → 9:16 首帧",
+      "bounding": [
+        40,
+        40,
+        2400,
+        640
+      ],
+      "color": "#2b4f73",
+      "font_size": 24,
+      "flags": {}
+    },
+    {
+      "id": 2,
+      "title": "模块B · Wan 2.2 14B 双专家图生视频 (720x1280, 81帧)",
+      "bounding": [
+        40,
+        740,
+        1540,
+        760
+      ],
+      "color": "#6e4b3c",
+      "font_size": 24,
+      "flags": {}
+    },
+    {
+      "id": 3,
+      "title": "模块C · 原生 2K (1440x2560) 超分与有声导出 (零插件)",
+      "bounding": [
+        1620,
+        740,
+        780,
+        760
+      ],
+      "color": "#5c3c6e",
+      "font_size": 24,
+      "flags": {}
+    }
+  ],
+  "config": {},
+  "extra": {
+    "ds": {
+      "scale": 0.7,
+      "offset": [
+        40,
+        40
+      ]
+    },
+    "ue_links": [],
+    "project": "勘山记_第01章_秋雨封井_2K60fps_换装与道具双锁"
+  },
+  "version": 0.4
+}
